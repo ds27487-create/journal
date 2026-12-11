@@ -493,7 +493,8 @@ if(parent!==window)document.documentElement.classList.add('emb');
 boot();
 @@/script></body></html>
 </script>
-<script type="text/plain" id="src_quest"><!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trading Quest</title>
+<script type="text/plain" id="src_quest"><!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trading Academy</title>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.9/dist/lightweight-charts.standalone.production.js">@@/script>
 <style>
 :root{box-sizing:border-box;--bg:#f5f6fb;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e8ebf2;--ac:#6d5ef0;--up:#059669;--dn:#e11d48;--in:#f1f3fa;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#08090d;--card:#12151c;--tx:#e8eaf0;--mu:#8b93a7;--bd:#232837;--up:#34d399;--dn:#fb7185;--in:#1a1e29;color-scheme:dark}}
@@ -520,10 +521,42 @@ header{display:flex;align-items:center;gap:10px;margin:4px 0 10px}header b{font-
 .cf{position:fixed;top:-30px;font-size:22px;animation:fall 2.4s linear forwards;z-index:20;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
 #msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;z-index:30;font-size:14px;max-width:90%}
 .emb header{display:none}
+.ahud{display:flex;gap:12px;align-items:center}
+.rdh{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--in) 0)}
+.ring span{width:50px;height:50px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:14px}
+.ck{font-size:13px;padding:5px 0;color:var(--mu)}.ck.ok{color:var(--tx)}
+.tip{margin-top:8px;padding:10px;border-radius:10px;background:color-mix(in srgb,var(--up) 14%,var(--card));font-size:13px;line-height:1.6}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.qb{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:12px 6px;cursor:pointer;font:inherit;font-size:20px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.qb b{font-size:13px}.qb span{font-size:11px;color:var(--mu)}.qb:hover{border-color:var(--ac)}
+.world.wl{opacity:.55}
+.wh{display:flex;gap:10px;align-items:center;margin-bottom:10px}.wi{font-size:28px;width:44px;height:44px;border-radius:12px;background:var(--in);display:grid;place-items:center;flex:none}
+.nodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.node{border:2px solid var(--bd);background:var(--in);color:var(--tx);border-radius:14px;padding:10px 8px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;transition:.15s}
+.node:hover{transform:translateY(-2px)}.node.lock{opacity:.5;cursor:not-allowed}.node.done{border-color:color-mix(in srgb,var(--up) 60%,var(--bd))}.node.cur{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+.ni{font-size:26px}.nt{font-size:13px;font-weight:600;line-height:1.3}.ns{font-size:11px;color:var(--mu);min-height:14px}
+.xm{margin-top:10px;border:0;background:transparent;color:var(--ac);cursor:pointer;font:inherit;font-size:13px;padding:4px 0}
+.qtop{display:flex;gap:10px;align-items:center;margin:4px 0 12px}.ib{border:0;background:var(--in);color:var(--tx);border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit}
+.lcard h2{margin:6px 0 10px;font-size:22px}.lp{font-size:16px;line-height:1.85}
+.qc{height:230px;margin:6px 0 12px;border-radius:10px;overflow:hidden}
+.qq{font-size:18px;font-weight:600;line-height:1.5;margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:12px;font:inherit;font-size:15px;cursor:pointer;transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--ac)}.ol{width:26px;height:26px;border-radius:8px;background:var(--in);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.opt.right{border-color:var(--up);background:color-mix(in srgb,var(--up) 14%,var(--card))}.opt.wrong{border-color:var(--dn);background:color-mix(in srgb,var(--dn) 14%,var(--card))}.opt:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px;border-radius:12px;line-height:1.6;font-size:14px;animation:pop .3s}.fb.ok{background:color-mix(in srgb,var(--up) 14%,var(--card))}.fb.no{background:color-mix(in srgb,var(--dn) 12%,var(--card))}
+.big2{width:100%;margin-top:10px;padding:13px;font-size:16px;font-weight:700;border-radius:12px}
+.qnav{display:flex;justify-content:space-between;gap:8px}.qnav .btn{padding:12px 16px;font-size:15px}
+.gi{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:14px}.gi b{min-width:130px;flex:none}.gi span{color:var(--mu)}
+#ab{margin-bottom:10px}
+@media(max-width:600px){.qa{grid-template-columns:repeat(3,1fr)}.nodes{grid-template-columns:repeat(2,1fr)}.gi{flex-direction:column;gap:2px}.lp{font-size:15px}}
+
 </style></head><body><div class="wrap">
-<header><b>🎮 Trading Quest</b><span class="k">เล่นเกม ฝึกวินัยเทรด</span><button class="btn" onclick="theme()">☾/☀</button></header>
-<div class="card hud" id="hud"></div>
-<div id="home"></div>
+<header><b>🎓 Trading Academy</b><span class="k">เรียนจากมือใหม่จนพร้อมเทรดจริง</span><button class="btn" onclick="theme()">☾/☀</button></header>
+<div id="aca"></div><div id="lv" style="display:none"></div><div id="ab" style="display:none"><button class="ib" onclick="acaHome()">← แผนที่การเรียน</button></div>
+<div class="card hud" id="hud" style="display:none"></div>
+<div id="home" style="display:none"></div>
 <div id="play" style="display:none">
  <div class="card"><div class="row k" style="justify-content:space-between;margin:0"><span id="pt"></span><span id="fl"></span></div><div class="bar"><i id="pg"></i></div><canvas id="cv"></canvas>
  <div class="row" style="margin-top:8px"><button class="btn pri" onclick="step()">▶ ถัดไป</button><button class="btn" onclick="jump(5)">⏩ +5</button><button class="btn" id="pl" onclick="play()">⏯ เล่น</button><button class="btn" onclick="finish()">🏁 จบด่าน</button></div>
@@ -587,7 +620,7 @@ const P0=()=>({xp:0,missions:0,streak:0,last:'',badges:[],quests:{},hist:[],mist
 function loadP(){try{return Object.assign(P0(),JSON.parse(localStorage.getItem('quest_profile')||'{}'))}catch(e){return P0()}}
 function saveP(){try{localStorage.setItem('quest_profile',JSON.stringify(P))}catch(e){}}
 async function saveSet(name,rows){const ex=LIB.find(x=>x.name===name),o=ex||{name};o.rows=rows;await dbPut('sets',o);if(!ex)LIB.push(o)}
-function scr(id){['home','play','result'].forEach(x=>$(x).style.display=x===id?'':'none');if(id==='play')draw()}
+function scr(id){['aca','lv','home','play','result'].forEach(x=>$(x).style.display=x===id?'':'none');const ar=['home','play','result'].includes(id);$('hud').style.display=ar?'':'none';$('ab').style.display=ar?'':'none';if(id==='play')draw();scrollTo(0,0)}
 function hud(){const l=lv(P.xp),a=50*(l-1)*(l-1),b=50*l*l,pc=Math.min(100,(P.xp-a)/(b-a)*100),k=Math.min(l-1,6),alive=P.last===today()||P.last===yday();
  $('hud').innerHTML='<div class="av">'+AV[k]+'</div><div style="flex:1;min-width:0"><b>Lv.'+l+' '+TT[k]+'</b><div class="bar"><i style="width:'+pc+'%"></i></div><div class="k">'+P.xp+' XP · อีก '+(b-P.xp)+' XP ถึงเลเวลถัดไป</div></div><div class="fire">🔥 '+(alive?P.streak:0)+'<div class="k">วันต่อเนื่อง</div></div>'}
 function home(){stop();M=null;scr('home');const day=today(),Q=P.quests[day]||{},qs=[['เล่นให้จบ 1 ด่าน','+20',Q.q1],['คะแนนวินัยด่านเดียว ≥ 80%','+30',Q.q2],['จบด่านโดยไม่เทรดด้วยอารมณ์เสีย','+20',Q.q3]],h=P.hist.slice(-10),avg=h.length?Math.round(h.reduce((s,x)=>s+x.pct,0)/h.length):null,ms=Object.keys(P.mist).filter(k=>P.mist[k]>0).sort((a,b)=>P.mist[b]-P.mist[a]).slice(0,3);
@@ -638,8 +671,409 @@ function result(r){scr('result');const fails=KEYS.map((k,j)=>[j,r.T.filter(t=>!t
  if(r.up||r.stars===3)confetti()}
 function confetti(){for(let k=0;k<26;k++){const s=document.createElement('span');s.className='cf';s.textContent=['🎉','⭐','✨','🔥'][k%4];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
 addEventListener('resize',draw);
-async function boot(){P=loadP();try{LIB=await dbAll('sets')}catch(e){}renderSel();hud();home()}
+async function boot(){P=loadP();try{LIB=await dbAll('sets')}catch(e){}renderSel();hud();acaBoot()}
 if(parent!==window)document.documentElement.classList.add('emb');
+/* ===== Trading Academy: content ===== */
+const WORLDS=[
+ {id:'w1',t:'พื้นฐานตลาด',ic:'🌱',d:'มือใหม่เริ่มที่นี่: ตลาด คำสั่ง Lot Pip Leverage'},
+ {id:'w2',t:'แท่งเทียน',ic:'🕯',d:'อ่านแท่งเทียนและรูปแบบกลับตัว'},
+ {id:'w3',t:'เทรนด์และโครงสร้าง',ic:'📈',d:'เทรนด์ แนวรับแนวต้าน Chart Patterns หลาย TF'},
+ {id:'w4',t:'Indicators',ic:'📊',d:'MA, RSI, MACD, Bollinger, ATR'},
+ {id:'w5',t:'ความเสี่ยงและเงินทุน',ic:'🛡',d:'ขนาด Lot, R:R, Expectancy, Drawdown'},
+ {id:'w6',t:'ขั้นสูง',ic:'🧠',d:'SMC, ข่าว, จิตวิทยา, แผนเทรด'}
+];
+const LV=[
+/* ---------- W1 ---------- */
+{id:'m1',w:'w1',t:'ตลาดทำงานอย่างไร',ic:'🏦',n:8,glos:['Bid','Ask','Spread','Long','Short'],
+ L:[{h:'เทรดคืออะไร',p:'การเทรดคือการทำกำไรจากการขึ้นลงของราคา<br><b>Buy (Long)</b> = คาดว่าราคาจะขึ้น ซื้อถูกแล้วขายแพง<br><b>Sell (Short)</b> = คาดว่าราคาจะลง ขายก่อนแล้วซื้อคืนในราคาที่ถูกกว่า<br>ใน Forex/CFD เปิด Sell ได้ทันทีโดยไม่ต้องมีของอยู่ก่อน'},
+  {h:'Bid, Ask และ Spread',p:'ราคามี 2 ฝั่งเสมอ<br><b>Ask</b> = ราคาที่เราซื้อได้ (สูงกว่า)<br><b>Bid</b> = ราคาที่เราขายได้ (ต่ำกว่า)<br>ส่วนต่างเรียกว่า <b>Spread</b> เป็นต้นทุนที่จ่ายทันทีที่เปิดออเดอร์ เลยเห็นติดลบนิดหน่อยตั้งแต่เปิด<br>เปิด Buy ที่ Ask แล้วปิดที่ Bid · เปิด Sell ที่ Bid แล้วปิดที่ Ask'},
+  {h:'สินค้าที่นิยมเทรด',p:'<b>Forex</b> คู่เงิน เช่น EURUSD · <b>ทองคำ</b> XAUUSD · <b>Crypto</b> เช่น BTCUSD · <b>ดัชนีหุ้น</b> เช่น US30, NAS100<br>ราคาคู่เงินอ่านว่า "สกุลแรก 1 หน่วย = สกุลที่สองกี่หน่วย" เช่น EURUSD 1.0850 = 1 ยูโรแลกได้ 1.0850 ดอลลาร์'},
+  {h:'โบรกเกอร์และแพลตฟอร์ม',p:'เราเทรดผ่าน<b>โบรกเกอร์</b>บนแพลตฟอร์มอย่าง MT4/MT5 ควรเลือกโบรกที่มีใบอนุญาตจากหน่วยงานกำกับดูแล และเริ่มจาก<b>บัญชี Demo</b> (เงินจำลอง) ก่อนเสมอ'}],
+ Q:[['ถ้าคิดว่าราคาทองจะขึ้น ควรเปิดออเดอร์แบบไหน',['Buy (Long)','Sell (Short)','ไม่ต้องทำอะไร','Sell Stop'],'Buy ทำกำไรเมื่อราคาขึ้น'],
+  ['Spread คืออะไร',['ส่วนต่างระหว่างราคา Ask กับ Bid','ค่าธรรมเนียมรายเดือน','กำไรต่อไม้','ดอกเบี้ยค้างคืน'],'Spread = Ask − Bid เป็นต้นทุนของการเปิดออเดอร์'],
+  ['ตอนเปิดออเดอร์ Buy เราได้ราคาไหน',['Ask','Bid','ราคากลาง','ราคาปิดเมื่อวาน'],'ซื้อที่ Ask (ราคาสูงกว่า) และขายที่ Bid'],
+  ['ทำไมเปิดออเดอร์ปุ๊บถึงติดลบเล็กน้อยทันที',['เพราะต้องจ่าย Spread','เพราะโบรกโกง','เพราะ Leverage สูง','เพราะยังไม่ได้ตั้ง TP'],'ออเดอร์ Buy ปิดที่ราคา Bid ซึ่งต่ำกว่า Ask ที่เราซื้อ จึงติดลบเท่ากับ Spread ตั้งแต่แรก'],
+  ['EURUSD = 1.0850 หมายความว่าอะไร',['1 ยูโร = 1.0850 ดอลลาร์','1 ดอลลาร์ = 1.0850 ยูโร','ยูโรขึ้นมา 1.085%','ค่า Spread ของ EURUSD'],'สกุลแรก (Base) 1 หน่วย เทียบเป็นสกุลที่สอง (Quote)'],
+  ['Sell (Short) ทำกำไรเมื่อไหร่',['ราคาลงต่ำกว่าจุดที่เปิด','ราคาขึ้น','ราคานิ่งไม่ขยับ','Spread แคบลง'],'Sell = ขายก่อน แล้วซื้อคืนที่ราคาต่ำกว่า'],
+  ['มือใหม่ควรเริ่มเทรดด้วยบัญชีแบบไหน',['บัญชี Demo','บัญชีจริงทั้งพอร์ต','ยืมเงินมาเทรด','บัญชีที่ Leverage สูงที่สุด'],'Demo ให้ฝึกระบบโดยไม่เสียเงินจริง'],
+  ['ปิดออเดอร์ Sell จะปิดที่ราคาไหน',['Ask','Bid','ราคาเปิด','ราคา SL เสมอ'],'Sell เปิดที่ Bid และปิดด้วยการซื้อคืนที่ Ask']]},
+{id:'m2',w:'w1',t:'Lot, Pip และขนาดสัญญา',ic:'📏',n:8,gen:['pipCount','goldPL','fxPL'],glos:['Pip','Lot','Point'],
+ L:[{h:'Lot',p:'<b>Lot</b> = หน่วยขนาดออเดอร์<br>Standard = 1.00 · Mini = 0.10 · Micro = 0.01<br><b>Forex:</b> 1 lot = 100,000 หน่วยของสกุลแรก<br><b>ทองคำ:</b> 1 lot = 100 ออนซ์ (ขนาดที่โบรกส่วนใหญ่ใช้ ควรเช็คสเปคสัญญาของโบรกตัวเอง)'},
+  {h:'Pip',p:'คู่เงินส่วนใหญ่มีทศนิยม 4 ตำแหน่ง <b>1 pip = 0.0001</b> (ทศนิยมตำแหน่งที่ 5 เรียก point = 0.1 pip)<br>คู่ที่มีเยน (JPY) <b>1 pip = 0.01</b><br>ตัวอย่าง: EURUSD 1.0850 → 1.0875 = ขึ้น 25 pips'},
+  {h:'มูลค่า pip',p:'คู่เงินที่ลงท้ายด้วย USD เช่น EURUSD, GBPUSD<br>1 lot → 1 pip = <b>$10</b><br>0.1 lot → 1 pip = <b>$1</b><br>0.01 lot → 1 pip = <b>$0.10</b>'},
+  {h:'ทองคำคิดเป็นดอลลาร์',p:'ทองนิยมคิดเป็น "ราคาขยับ $1"<br>1 lot ราคาขยับ $1 = <b>$100</b><br>0.1 lot = <b>$10</b> · 0.01 lot = <b>$1</b><br>(คำว่า pip ของทองแต่ละโบรกนิยามไม่ตรงกัน คิดเป็น $ จะชัดกว่า)'}],
+ Q:[['1 Standard lot ของ Forex เท่ากับกี่หน่วย',['100,000','10,000','1,000','1,000,000'],'Standard 100,000 · Mini 10,000 · Micro 1,000'],
+  ['0.01 lot เรียกว่าอะไร',['Micro lot','Mini lot','Standard lot','Nano pip'],'0.01 = Micro · 0.10 = Mini · 1.00 = Standard'],
+  ['EURUSD ขยับจาก 1.1000 เป็น 1.1010 คือกี่ pips',['10 pips','1 pip','100 pips','0.1 pip'],'0.0010 ÷ 0.0001 = 10 pips'],
+  ['USDJPY 1 pip เท่ากับเท่าไร',['0.01','0.0001','1','0.1'],'คู่ที่มี JPY ใช้ pip ที่ทศนิยมตำแหน่งที่ 2'],
+  ['EURUSD 1 lot ขยับ 1 pip มีมูลค่าเท่าไร',['$10','$1','$100','$0.10'],'100,000 × 0.0001 = $10'],
+  ['ทอง 0.1 lot ราคาขยับ $1 กำไรหรือขาดทุนเท่าไร',['$10','$1','$100','$0.10'],'0.1 × 100 ออนซ์ × $1 = $10'],
+  ['ทอง 1 lot (ขนาดมาตรฐาน) เท่ากับทองกี่ออนซ์',['100 ออนซ์','1 ออนซ์','10 ออนซ์','1,000 ออนซ์'],'ส่วนใหญ่ 1 lot = 100 oz แต่ควรเช็คสเปคของโบรก']]},
+{id:'m3',w:'w1',t:'Leverage และ Margin',ic:'⚖️',n:8,gen:['marginFx','marginGold'],glos:['Leverage','Margin','Equity','Balance','Free Margin','Margin Call','Stop Out'],
+ L:[{h:'Leverage',p:'<b>Leverage</b> ทำให้วางเงินน้อยแต่ถือสัญญาขนาดใหญ่ได้ เช่น 1:100 วาง $1,000 คุมสัญญามูลค่า $100,000<br>⚠️ Leverage ไม่ได้ทำให้กำไรต่อ $ ที่ราคาขยับมากขึ้น แต่ทำให้<b>เปิด lot ใหญ่เกินตัวได้ง่าย</b> ซึ่งเป็นสาเหตุที่คนล้างพอร์ต'},
+  {h:'Margin',p:'<b>Margin</b> = เงินประกันที่ถูกกันไว้ตอนเปิดออเดอร์<br><b>Margin = มูลค่าสัญญา ÷ Leverage</b><br>EURUSD 1 lot ที่ราคา 1.1000, Leverage 1:100 → 110,000 ÷ 100 = <b>$1,100</b>'},
+  {h:'Balance, Equity, Free Margin',p:'<b>Balance</b> = เงินในบัญชีไม่รวมออเดอร์ที่เปิดอยู่<br><b>Equity</b> = Balance + กำไร/ขาดทุนลอยตัว<br><b>Free Margin</b> = Equity − Margin ที่ใช้อยู่<br><b>Margin Level</b> = Equity ÷ Margin × 100%'},
+  {h:'Margin Call และ Stop Out',p:'ถ้าขาดทุนจน Margin Level ต่ำถึงระดับที่โบรกกำหนด จะถูกเตือน (<b>Margin Call</b>) ถ้าต่ำลงอีก ระบบจะ<b>ปิดออเดอร์ให้อัตโนมัติ (Stop Out)</b> ระดับเปอร์เซ็นต์ขึ้นกับแต่ละโบรก'}],
+ Q:[['Margin คืออะไร',['เงินประกันที่ถูกกันไว้เมื่อเปิดออเดอร์','ค่าธรรมเนียมที่ถูกหักทิ้ง','กำไรของโบรก','เงินที่ถอนได้ทันที'],'Margin ไม่ได้หายไป แต่ถูกกันไว้จนกว่าจะปิดออเดอร์'],
+  ['Equity คืออะไร',['Balance + กำไร/ขาดทุนลอยตัว','เงินฝากครั้งแรก','Margin ที่ใช้อยู่','Balance − Spread'],'Equity คือมูลค่าบัญชีจริงในขณะนั้น'],
+  ['Leverage สูงขึ้น ทำให้อะไรเปลี่ยน',['ใช้ Margin น้อยลงต่อ 1 lot','กำไรต่อ $ ที่ราคาขยับมากขึ้นเสมอ','Spread แคบลง','โอกาสชนะสูงขึ้น'],'กำไรขาดทุนขึ้นกับขนาด lot ส่วน leverage แค่ทำให้ใช้เงินประกันน้อยลง'],
+  ['ถ้า Margin Level ลดลงถึงระดับ Stop Out จะเกิดอะไรขึ้น',['ระบบปิดออเดอร์ให้อัตโนมัติ','ได้โบนัส','Leverage เพิ่มขึ้น','ไม่มีอะไรเกิดขึ้น'],'โบรกปิดออเดอร์เพื่อไม่ให้บัญชีติดลบ'],
+  ['อันตรายที่แท้จริงของ Leverage สูงคืออะไร',['ทำให้เปิด lot ใหญ่เกินเงินทุนได้ง่าย','ทำให้กราฟวิ่งเร็วขึ้น','ทำให้ถอนเงินไม่ได้','ทำให้ Spread กว้าง'],'ความเสี่ยงมาจากขนาด lot ที่ใหญ่เกินไปเทียบกับพอร์ต'],
+  ['Free Margin คำนวณอย่างไร',['Equity − Margin ที่ใช้','Balance + Margin','Equity × Leverage','Margin ÷ Equity'],'Free Margin คือเงินที่ยังใช้เปิดออเดอร์ใหม่หรือรับการขาดทุนได้']]},
+{id:'m4',w:'w1',t:'ประเภทคำสั่งซื้อขาย',ic:'🧾',n:8,glos:['Market Order','Buy Limit','Sell Limit','Buy Stop','Sell Stop','Stop Loss','Take Profit','Slippage','Swap'],
+ L:[{h:'Market Order',p:'ซื้อหรือขาย<b>ทันที</b>ที่ราคาตลาด ช่วงตลาดวิ่งเร็วอาจได้ราคาคลาดเคลื่อนจากที่เห็นเล็กน้อย เรียกว่า <b>Slippage</b>'},
+  {h:'Pending Orders (ตั้งรอ)',p:'<b>Buy Limit</b> = รอซื้อ<b>ต่ำกว่า</b>ราคาปัจจุบัน (รอราคาย่อ)<br><b>Sell Limit</b> = รอขาย<b>สูงกว่า</b>ราคาปัจจุบัน (รอราคาเด้ง)<br><b>Buy Stop</b> = รอซื้อ<b>สูงกว่า</b>ราคาปัจจุบัน (ตามเบรกขึ้น)<br><b>Sell Stop</b> = รอขาย<b>ต่ำกว่า</b>ราคาปัจจุบัน (ตามเบรกลง)<br>จำง่ายๆ: Limit = ได้ราคาดีกว่าตอนนี้ · Stop = ตามโมเมนตัม'},
+  {h:'Stop Loss และ Take Profit',p:'<b>Stop Loss (SL)</b> = จุดยอมรับว่าผิด ปิดขาดทุนอัตโนมัติ<br><b>Take Profit (TP)</b> = จุดปิดกำไรอัตโนมัติ<br>Buy: SL อยู่<b>ใต้</b>ราคาเข้า TP อยู่<b>เหนือ</b> · Sell: กลับกัน'},
+  {h:'ต้นทุนอื่น',p:'<b>Swap</b> = ดอกเบี้ยเมื่อถือออเดอร์ข้ามคืน อาจเป็นบวกหรือลบ<br><b>Commission</b> = ค่าคอมมิชชันต่อ lot ซึ่งบางประเภทบัญชีเก็บ'}],
+ Q:[['ราคาทองตอนนี้ 2,400 อยากซื้อถ้าราคาย่อลงมาที่ 2,390 ต้องใช้คำสั่งอะไร',['Buy Limit','Buy Stop','Sell Limit','Sell Stop'],'ซื้อที่ราคาต่ำกว่าราคาปัจจุบัน = Buy Limit'],
+  ['อยากซื้อเมื่อราคาเบรกขึ้นเหนือแนวต้าน ควรใช้คำสั่งอะไร',['Buy Stop','Buy Limit','Sell Stop','Sell Limit'],'ซื้อที่ราคาสูงกว่าราคาปัจจุบัน = Buy Stop'],
+  ['อยากขายเมื่อราคาเด้งขึ้นไปชนแนวต้านด้านบน ควรใช้คำสั่งอะไร',['Sell Limit','Sell Stop','Buy Limit','Buy Stop'],'ขายที่ราคาสูงกว่าราคาปัจจุบัน = Sell Limit'],
+  ['อยากขายเมื่อราคาหลุดแนวรับลงไป ควรใช้คำสั่งอะไร',['Sell Stop','Sell Limit','Buy Stop','Buy Limit'],'ขายที่ราคาต่ำกว่าราคาปัจจุบัน = Sell Stop'],
+  ['ออเดอร์ Buy ควรวาง Stop Loss ไว้ตรงไหน',['ต่ำกว่าราคาเข้า','สูงกว่าราคาเข้า','เท่ากับราคาเข้า','ไม่ต้องวาง'],'Buy ขาดทุนเมื่อราคาลง SL จึงอยู่ด้านล่าง'],
+  ['Slippage คืออะไร',['ได้ราคาจริงคลาดจากราคาที่สั่ง','ค่าธรรมเนียมรายเดือน','การปิดออเดอร์อัตโนมัติ','การลด Leverage'],'มักเกิดตอนข่าวแรงหรือตลาดเคลื่อนเร็ว'],
+  ['Swap เกิดขึ้นเมื่อไหร่',['เมื่อถือออเดอร์ข้ามคืน','ทุกครั้งที่เปิดออเดอร์','เมื่อปิดออเดอร์ขาดทุน','เมื่อฝากเงิน'],'Swap คิดจากส่วนต่างดอกเบี้ยเมื่อถือข้ามวัน'],
+  ['Take Profit ของออเดอร์ Sell อยู่ตรงไหน',['ต่ำกว่าราคาเข้า','สูงกว่าราคาเข้า','ที่เดียวกับ SL','ออเดอร์ Sell ตั้ง TP ไม่ได้'],'Sell ได้กำไรเมื่อราคาลง']]},
+{id:'m5',w:'w1',t:'คำนวณกำไรขาดทุน',ic:'🧮',n:8,gen:['goldPL','fxPL','spreadCost','goldPL','fxPL','goldPL'],
+ L:[{h:'สูตรเดียวใช้ได้ทุกตลาด',p:'<b>กำไร/ขาดทุน = ระยะที่ราคาขยับ × ขนาดสัญญา × lot</b><br>Buy ใช้ (ราคาปิด − ราคาเปิด)<br>Sell ใช้ (ราคาเปิด − ราคาปิด)'},
+  {h:'ตัวอย่างทองคำ',p:'Buy 0.2 lot ที่ 2,350 ปิดที่ 2,356<br>ราคาขยับ $6 × 100 ออนซ์ × 0.2 = <b class="up">+$120</b>'},
+  {h:'ตัวอย่าง Forex',p:'Sell EURUSD 0.5 lot ที่ 1.0900 ราคาขึ้นไปปิดที่ 1.0930<br>ขาดทุน 30 pips × $10 × 0.5 = <b class="dn">−$150</b>'},
+  {h:'อย่าลืมต้นทุน',p:'กำไรจริง = ผลจากราคา − Spread − Commission ± Swap<br>ถ้าเทรดถี่ ต้นทุนเล็กๆ จะรวมกันเป็นเงินก้อนใหญ่'}],
+ Q:[['Sell ทอง 0.1 lot ที่ 2,400 ราคาขึ้นไปปิดที่ 2,410 ผลเป็นอย่างไร',['ขาดทุน $100','กำไร $100','ขาดทุน $10','กำไร $10'],'Sell แต่ราคาขึ้น $10 → −10 × 100 × 0.1 = −$100'],
+  ['กำไรจริงของการเทรดต้องหักอะไรบ้าง',['Spread, Commission และ Swap','ภาษีมูลค่าเพิ่มเท่านั้น','ค่า Margin','ไม่ต้องหักอะไร'],'Margin คืนให้เมื่อปิดออเดอร์ ไม่ใช่ต้นทุน']]},
+/* ---------- W2 ---------- */
+{id:'c1',w:'w2',t:'อ่านแท่งเทียน',ic:'🕯',n:8,glos:['Candlestick','Body','Wick','Timeframe'],
+ L:[{h:'ส่วนประกอบของแท่งเทียน',p:'แท่งเทียน 1 แท่งบอก 4 ราคาในช่วงเวลานั้น: <b>Open</b> (เปิด) · <b>High</b> (สูงสุด) · <b>Low</b> (ต่ำสุด) · <b>Close</b> (ปิด)<br><b>ตัวแท่ง (Body)</b> = ช่วง Open ถึง Close<br><b>ไส้เทียน (Wick)</b> = ส่วนที่ยื่นไปถึง High และ Low',ch:'up'},
+  {h:'สีของแท่ง',p:'<b class="up">แท่งเขียว</b> = ปิดสูงกว่าเปิด (ช่วงนั้นราคาขึ้น)<br><b class="dn">แท่งแดง</b> = ปิดต่ำกว่าเปิด (ช่วงนั้นราคาลง)'},
+  {h:'อ่านแรงซื้อขาย',p:'ตัวแท่งยาว = ฝั่งนั้นมีแรงมาก<br>ไส้ล่างยาว = ราคาเคยลงลึกแต่ถูกซื้อดันกลับ (มีแรงซื้อ)<br>ไส้บนยาว = ราคาเคยขึ้นสูงแต่ถูกขายกดลงมา (มีแรงขาย)'},
+  {h:'Timeframe',p:'แท่งเทียน 1 แท่งของ <b>M15</b> = 15 นาที · <b>H1</b> = 1 ชั่วโมง · <b>H4</b> = 4 ชั่วโมง · <b>D1</b> = 1 วัน<br>TF ใหญ่ใช้ดูภาพรวม TF เล็กใช้ดูรายละเอียด'}],
+ Q:[['ราคาสูงสุดของแท่งเทียนอยู่ตรงไหน',['ปลายไส้เทียนด้านบน','ขอบบนของตัวแท่งเสมอ','ราคาปิด','กลางแท่ง'],'High คือปลายสุดของไส้บน'],
+  ['แท่งเขียวหมายถึงอะไร',['ราคาปิดสูงกว่าราคาเปิด','ราคาปิดต่ำกว่าราคาเปิด','ราคาไม่เปลี่ยน','วอลุ่มสูง'],''],
+  ['ไส้เทียนด้านล่างยาวมาก บอกอะไร',['ราคาถูกกดลงไปแต่มีแรงซื้อดันกลับ','แรงขายชนะเด็ดขาด','ตลาดปิด','Spread กว้าง'],''],
+  ['ตัวแท่ง (Body) คือช่วงไหน',['ระหว่าง Open กับ Close','ระหว่าง High กับ Low','ระหว่าง Bid กับ Ask','ไส้เทียนทั้งหมด'],''],
+  ['แท่งเทียน H4 หนึ่งแท่งครอบคลุมเวลากี่ชั่วโมง',['4 ชั่วโมง','1 ชั่วโมง','40 นาที','1 วัน'],''],
+  ['แท่งแดงที่ตัวแท่งยาวเกือบไม่มีไส้ แปลว่าอะไร',['แรงขายครองตลาดทั้งแท่ง','ตลาดลังเล','มีแรงซื้อสวนกลับแรง','ราคาไม่ขยับ'],''],
+  ['แท่งที่เปิด 100 สูงสุด 108 ต่ำสุด 97 ปิด 105 เป็นแท่งสีอะไร',['เขียว','แดง','ไม่มีสี','บอกไม่ได้'],'ปิด 105 สูงกว่าเปิด 100 จึงเป็นแท่งเขียว'],
+  ['แท่งเดียวกันนั้น (เปิด 100 สูงสุด 108 ต่ำสุด 97 ปิด 105) ไส้ล่างยาวเท่าไร',['3','5','8','11'],'ไส้ล่าง = Open − Low = 100 − 97 = 3 (แท่งเขียว Open อยู่ด้านล่างของตัวแท่ง)']]},
+{id:'c2',w:'w2',t:'รูปแบบแท่งเดี่ยว',ic:'🔨',n:8,gen:['cs1','cs1','cs1','cs1','cs1'],
+ L:[{h:'Doji',p:'เปิดและปิดเกือบเท่ากัน ตัวแท่งบางมาก = ตลาด<b>ลังเล</b> ถ้าเกิดหลังเทรนด์ยาวๆ อาจเป็นสัญญาณว่าแรงเริ่มหมด',ch:'doji'},
+  {h:'Hammer (ค้อน)',p:'เกิด<b>หลังขาลง</b> ตัวแท่งเล็กอยู่ด้านบน ไส้ล่างยาวอย่างน้อย 2 เท่าของตัวแท่ง = ผู้ขายกดลงไปแต่ผู้ซื้อดันกลับ → สัญญาณ<b>กลับตัวขึ้น</b>',ch:'hammer'},
+  {h:'Shooting Star',p:'เกิด<b>หลังขาขึ้น</b> ตัวแท่งเล็กอยู่ด้านล่าง ไส้บนยาว = ผู้ซื้อดันขึ้นแต่ถูกขายกดกลับ → สัญญาณ<b>กลับตัวลง</b>',ch:'star'},
+  {h:'Marubozu',p:'ตัวแท่งยาวเต็มแทบไม่มีไส้ = ฝั่งเดียวคุมตลาดทั้งแท่ง บอกแรง<b>ต่อเนื่อง</b>ในทิศนั้น',ch:'maru'},
+  {h:'สำคัญที่สุด',p:'รูปแบบแท่งเทียน<b>ไม่ใช่สัญญาณเข้าเทรดเดี่ยวๆ</b> ต้องดู<b>ตำแหน่ง</b>ด้วย เช่น Hammer ที่แนวรับสำคัญ มีน้ำหนักมากกว่า Hammer ที่เกิดกลางทาง'}],
+ Q:[['Hammer ต้องเกิดหลังเทรนด์แบบไหนจึงมีความหมาย',['หลังขาลง','หลังขาขึ้น','ตอน Sideways เท่านั้น','ที่ไหนก็ได้'],'Hammer คือสัญญาณกลับตัวขึ้น จึงต้องเกิดหลังราคาลงมา'],
+  ['Doji บอกอะไร',['ตลาดลังเล แรงซื้อขายพอๆ กัน','ขาขึ้นแรงมาก','ขาลงแรงมาก','ตลาดปิด'],''],
+  ['Shooting Star มีลักษณะอย่างไร',['ไส้บนยาว ตัวแท่งเล็กอยู่ด้านล่าง','ไส้ล่างยาว ตัวแท่งเล็กอยู่ด้านบน','ตัวแท่งยาวไม่มีไส้','สองแท่งกลืนกัน'],''],
+  ['ทำไมไม่ควรเข้าเทรดจากรูปแบบแท่งเทียนอย่างเดียว',['ต้องดูตำแหน่งและบริบทประกอบ','เพราะแท่งเทียนผิดเสมอ','เพราะต้องรอ 10 แท่ง','เพราะใช้ได้กับทองคำเท่านั้น'],'']]},
+{id:'c3',w:'w2',t:'รูปแบบหลายแท่ง',ic:'🧩',n:8,gen:['cs2','cs2','cs2','cs2','cs2'],
+ L:[{h:'Bullish Engulfing',p:'เกิดหลังขาลง แท่งเขียวตัวใหญ่<b>กลืน</b>ตัวแท่งแดงก่อนหน้าทั้งหมด = ผู้ซื้อเข้ามาแรง สัญญาณกลับตัวขึ้น',ch:'bueng'},
+  {h:'Bearish Engulfing',p:'เกิดหลังขาขึ้น แท่งแดงตัวใหญ่กลืนแท่งเขียวก่อนหน้า = สัญญาณกลับตัวลง',ch:'beeng'},
+  {h:'Morning Star',p:'3 แท่งหลังขาลง: แท่งแดงใหญ่ → แท่งเล็กลังเล → แท่งเขียวใหญ่ปิดเกินครึ่งของแท่งแรก = สัญญาณกลับตัวขึ้น<br>ถ้ากลับด้านบนยอดขาขึ้นเรียกว่า <b>Evening Star</b> = สัญญาณกลับตัวลง',ch:'mstar'},
+  {h:'Inside Bar',p:'แท่งหลังอยู่<b>ภายในกรอบ</b> High–Low ของแท่งก่อนหน้า = ตลาดพักตัวหรือบีบตัว มักรอเบรกออกทางใดทางหนึ่ง',ch:'inside'}],
+ Q:[['Bullish Engulfing ประกอบด้วยอะไร',['แท่งเขียวใหญ่กลืนตัวแท่งแดงก่อนหน้า','แท่งแดงใหญ่กลืนแท่งเขียว','Doji 2 แท่งติดกัน','แท่งที่อยู่ในกรอบของแท่งก่อน'],''],
+  ['Evening Star มักเกิดที่ไหน',['บนยอดของขาขึ้น','ที่ก้นของขาลง','กลางกรอบ Sideways','ไม่มีตำแหน่งแน่นอน'],''],
+  ['Inside Bar สื่อถึงอะไร',['ตลาดบีบตัว รอเบรก','เทรนด์จบแน่นอน','ต้อง Buy ทันที','Spread กว้าง'],'']]},
+/* ---------- W3 ---------- */
+{id:'t1',w:'w3',t:'เทรนด์',ic:'📈',n:8,gen:['trend','trend','trend','trend','trend'],glos:['Trend','Higher High','Lower Low','Range'],
+ L:[{h:'ขาขึ้น (Uptrend)',p:'ยอดใหม่สูงกว่ายอดเก่า (<b>Higher High</b>) และจุดต่ำใหม่สูงกว่าจุดต่ำเดิม (<b>Higher Low</b>)',ch:'up'},
+  {h:'ขาลง (Downtrend)',p:'ยอดใหม่ต่ำกว่าเดิม (<b>Lower High</b>) และจุดต่ำใหม่ต่ำกว่าเดิม (<b>Lower Low</b>)',ch:'down'},
+  {h:'Sideways (Range)',p:'ราคาวิ่งในกรอบ ยอดและจุดต่ำอยู่ระดับใกล้เคียงเดิม',ch:'side'},
+  {h:'เทรดตามเทรนด์',p:'มือใหม่ควร<b>เทรดตามเทรนด์ของ TF ใหญ่</b> เช่น H4 เป็นขาขึ้น → หาจังหวะ Buy ตอนราคาย่อใน TF เล็ก ดีกว่าเทรดสวนเทรนด์'}],
+ Q:[['Higher High + Higher Low คือเทรนด์อะไร',['ขาขึ้น','ขาลง','Sideways','บอกไม่ได้'],''],
+  ['ในขาลง จุดต่ำใหม่มักเป็นอย่างไร',['ต่ำกว่าจุดต่ำเดิม (Lower Low)','สูงกว่าเดิม','เท่าเดิมทุกครั้ง','ไม่มีจุดต่ำ'],''],
+  ['สัญญาณแรกว่าขาขึ้นอาจกำลังจบคืออะไร',['ราคาหลุด Higher Low ล่าสุดลงมา','ราคาทำ Higher High ใหม่','มีแท่งเขียวยาว','วอลุ่มสูง'],'ขาขึ้นต้องรักษา Higher Low ไว้ ถ้าหลุดแปลว่าโครงสร้างเริ่มเสีย'],
+  ['เมื่อ H4 เป็นขาขึ้นชัดเจน มือใหม่ควรเทรดอย่างไร',['หาจังหวะ Buy ตอนราคาย่อ','Sell สวนทุกยอด','ไม่เทรดเลย','Buy ที่ยอดทุกครั้ง'],'']]},
+{id:'t2',w:'w3',t:'แนวรับ แนวต้าน',ic:'🧱',n:8,gen:['sr','sr','sr','sr','sr'],glos:['Support','Resistance','Breakout','Fakeout','Retest'],
+ L:[{h:'แนวรับ (Support)',p:'ระดับราคาที่ราคาเคย<b>ลงมาแล้วเด้งขึ้น</b>หลายครั้ง แสดงว่ามีแรงซื้อรออยู่',ch:'side'},
+  {h:'แนวต้าน (Resistance)',p:'ระดับราคาที่ราคาเคย<b>ขึ้นไปแล้วถูกกดลง</b> แสดงว่ามีแรงขายรออยู่'},
+  {h:'Breakout และ Fakeout',p:'<b>Breakout</b> = ราคาทะลุแนวได้จริงและยืนอยู่ได้<br><b>Fakeout</b> = ทะลุหลอกแล้วกลับเข้ากรอบ<br>จึงนิยม<b>รอแท่งปิดยืนยัน</b> หรือรอราคากลับมาทดสอบ (<b>Retest</b>)'},
+  {h:'สลับบทบาท',p:'แนวต้านที่ถูกเบรกขึ้นไปแล้ว มักกลายเป็น<b>แนวรับ</b>ใหม่ และแนวรับที่หลุดมักกลายเป็นแนวต้าน'}],
+ Q:[['แนวต้านที่ถูกเบรกขึ้นไปแล้ว มักกลายเป็นอะไร',['แนวรับใหม่','แนวต้านที่แข็งแรงขึ้น','ไม่มีความหมายแล้ว','จุด Stop Out'],''],
+  ['Fakeout คืออะไร',['ราคาทะลุแนวหลอกแล้วกลับเข้ากรอบ','ราคาทะลุแนวแล้ววิ่งต่อ','ราคาไปไม่ถึงแนว','การปิดตลาด'],''],
+  ['วิธีลดโอกาสโดน Fakeout คืออะไร',['รอแท่งปิดยืนยันหรือรอ Retest','เข้าทันทีที่ราคาแตะแนว','ใช้ Leverage สูงขึ้น','ไม่ตั้ง SL'],''],
+  ['แนวรับที่ราคาเด้งมาแล้ว 3–4 ครั้ง บอกอะไร',['เป็นระดับที่ตลาดให้ความสำคัญ','ครั้งหน้าจะหลุดแน่นอน','ไม่มีความหมาย','ต้อง Sell'],'ยิ่งถูกทดสอบหลายครั้งยิ่งเป็นที่จับตา แต่ไม่มีอะไรแน่นอน 100%']]},
+{id:'t3',w:'w3',t:'Chart Patterns',ic:'🔺',n:8,gen:['pat','pat','pat','pat','pat','pat'],
+ L:[{h:'Double Top',p:'ยอด 2 ยอดใกล้กัน ราคาทำ New High ไม่ผ่าน → สัญญาณ<b>กลับตัวลง</b> ยืนยันเมื่อราคาหลุด <b>เส้นคอ</b> (จุดต่ำระหว่าง 2 ยอด)<br><b>Double Bottom</b> คือแบบกลับหัว = กลับตัวขึ้น',ch:'dtop'},
+  {h:'Head & Shoulders',p:'ไหล่ซ้าย-หัว-ไหล่ขวา ยอดกลางสูงสุด → สัญญาณ<b>กลับตัวลง</b> เมื่อหลุดเส้นคอ<br><b>Inverse H&S</b> คือแบบกลับหัว = กลับตัวขึ้น',ch:'hs'},
+  {h:'Triangle',p:'<b>Ascending</b>: ยอดราบ ฐานยกตัวสูงขึ้น มักเบรกขึ้น<br><b>Descending</b>: ฐานราบ ยอดต่ำลง มักเบรกลง',ch:'asc'},
+  {h:'Bull Flag',p:'วิ่งขึ้นแรง (เสาธง) → พักตัวเป็นกรอบเอียงลงเล็กน้อย (ธง) → มักวิ่งต่อ = รูปแบบ<b>ต่อเนื่องเทรนด์</b>',ch:'flag'}],
+ Q:[['Double Top เป็นรูปแบบแบบไหน',['กลับตัวลง','กลับตัวขึ้น','ต่อเนื่องขาขึ้น','ไม่มีความหมาย'],''],
+  ['Double Top ได้รับการยืนยันเมื่อไหร่',['ราคาหลุดเส้นคอ (จุดต่ำระหว่าง 2 ยอด)','ราคาแตะยอดที่สอง','เกิดยอดที่สาม','RSI เกิน 50'],''],
+  ['Bull Flag มักเกิดหลังอะไร',['การวิ่งขึ้นแรง','การร่วงแรง','Sideways ยาว','ข่าวร้าย'],''],
+  ['Ascending Triangle มีลักษณะอย่างไร',['ยอดราบ ฐานยกตัวสูงขึ้น','ฐานราบ ยอดต่ำลง','ยอดและฐานถ่างออก','เป็นเส้นตรง'],'']]},
+{id:'t4',w:'w3',t:'วิเคราะห์หลาย Timeframe',ic:'🔭',n:6,
+ L:[{h:'Top-down Analysis',p:'เริ่มจาก TF ใหญ่ (D1/H4) ดู<b>ทิศทางหลัก</b>และโซนสำคัญ → TF กลาง (H1) ดูโครงสร้าง → TF เล็ก (M15/M5) หา<b>จังหวะเข้า</b>'},
+  {h:'ตัวอย่าง',p:'H4 ขาขึ้น + ราคาย่อมาที่แนวรับของ H4 → ลงไปดู M15 รอสัญญาณกลับตัว เช่น Bullish Engulfing แล้ว Buy โดยวาง SL ใต้จุดต่ำล่าสุด'},
+  {h:'ข้อควรระวัง',p:'สัญญาณใน TF เล็กที่สวน TF ใหญ่มักล้มเหลว · อย่าใช้หลาย TF จนสับสน 2–3 TF ก็พอ<br>ลองฝึกในหน้า "ฝึกเทรด" แบบแบ่ง 2 หรือ 4 กราฟ'}],
+ Q:[['การวิเคราะห์แบบ Top-down เริ่มจาก TF ไหน',['TF ใหญ่','TF เล็กที่สุด','TF ไหนก็ได้','ดูแค่ TF เดียว'],''],
+  ['TF ใหญ่ใช้ทำอะไรเป็นหลัก',['ดูทิศทางหลักและโซนสำคัญ','หาจุดเข้าที่แม่นที่สุด','ดูข่าว','คำนวณ Lot'],''],
+  ['TF เล็กใช้ทำอะไรเป็นหลัก',['หาจังหวะเข้าที่แม่นขึ้น','กำหนดเทรนด์หลัก','ดู Swap','วัด Leverage'],''],
+  ['H4 เป็นขาลงชัด แต่ M5 มีสัญญาณ Buy ควรทำอย่างไร',['ระวัง เพราะสวนเทรนด์หลัก รอสัญญาณ Sell ดีกว่า','Buy เต็ม lot','เพิ่ม Leverage','ปิดกราฟ H4 ทิ้ง'],''],
+  ['ควรใช้กี่ Timeframe ในการวิเคราะห์',['2–3 TF ที่สัมพันธ์กัน','ทุก TF ตั้งแต่ M1 ถึง MN','1 TF เท่านั้น','ยิ่งมากยิ่งดี'],''],
+  ['H4 ขาขึ้นและราคาย่อมาที่แนวรับ จังหวะเข้าที่ดีคืออะไร',['รอสัญญาณกลับตัวขึ้นใน TF เล็กแล้ว Buy','Sell เพราะราคากำลังลง','Buy ทันทีโดยไม่ตั้ง SL','รอให้หลุดแนวรับแล้วค่อย Buy'],'']]},
+/* ---------- W4 ---------- */
+{id:'i1',w:'w4',t:'Moving Average',ic:'〰️',n:7,glos:['Moving Average','EMA','Indicator'],
+ L:[{h:'SMA และ EMA',p:'<b>Moving Average (MA)</b> = ค่าเฉลี่ยราคาย้อนหลัง N แท่ง ช่วยให้เห็นเทรนด์ชัดขึ้น<br><b>SMA</b> ถ่วงน้ำหนักทุกแท่งเท่ากัน<br><b>EMA</b> ให้น้ำหนักแท่งล่าสุดมากกว่า จึงตอบสนองเร็วกว่า'},
+  {h:'ใช้งานอย่างไร',p:'ราคาอยู่เหนือ EMA 200 → มุมมองขาขึ้น · อยู่ใต้ → ขาลง<br>MA ช่วงสั้น (20, 50) มักทำหน้าที่เป็นแนวรับแนวต้านเคลื่อนที่ในเทรนด์'},
+  {h:'Crossover',p:'MA สั้นตัดขึ้นเหนือ MA ยาว (เช่น 50 ตัด 200) = <b>Golden Cross</b> สัญญาณขาขึ้น · ตัดลง = <b>Death Cross</b><br>⚠️ MA เป็น<b>ตัวตาม (Lagging)</b> สัญญาณจึงมาช้า และหลอกบ่อยในตลาด Sideways'}],
+ Q:[['EMA ต่างจาก SMA อย่างไร',['EMA ให้น้ำหนักราคาล่าสุดมากกว่า','EMA ใช้แค่ราคาเปิด','SMA ตอบสนองเร็วกว่าเสมอ','ไม่ต่างกัน'],''],
+  ['Golden Cross คืออะไร',['MA สั้นตัดขึ้นเหนือ MA ยาว','MA สั้นตัดลงใต้ MA ยาว','ราคาแตะ MA','RSI เกิน 70'],''],
+  ['ราคาอยู่ใต้ EMA 200 ต่อเนื่อง มักตีความว่าอย่างไร',['ภาพรวมเป็นขาลง','ภาพรวมเป็นขาขึ้น','ตลาดปิด','ต้อง Buy'],''],
+  ['จุดอ่อนของ Moving Average คืออะไร',['ตอบสนองช้า (Lagging) และหลอกบ่อยตอน Sideways','คำนวณไม่ได้','ใช้ได้แค่ TF D1','ไม่มีจุดอ่อน'],''],
+  ['ในขาขึ้น ราคาย่อลงมาแตะ EMA 20 แล้วเด้งขึ้น EMA ทำหน้าที่อะไร',['แนวรับเคลื่อนที่','แนวต้าน','Stop Out','Spread'],''],
+  ['Death Cross คืออะไร',['MA สั้นตัดลงใต้ MA ยาว','MA สั้นตัดขึ้นเหนือ MA ยาว','ราคาทำ New High','วอลุ่มหาย'],'']]},
+{id:'i2',w:'w4',t:'RSI และ Divergence',ic:'🌡',n:7,glos:['RSI','Overbought','Oversold','Divergence'],
+ L:[{h:'RSI',p:'<b>RSI</b> วัดความแรงของการขึ้นเทียบกับการลง มีค่า 0–100 ค่าเริ่มต้นใช้ 14 แท่ง<br><b>มากกว่า 70 = Overbought</b> (ซื้อมากเกินไป)<br><b>ต่ำกว่า 30 = Oversold</b> (ขายมากเกินไป)'},
+  {h:'กับดักของมือใหม่',p:'Overbought <b>ไม่ได้แปลว่าต้อง Sell</b> ในขาขึ้นแรง RSI อยู่เหนือ 70 ได้นานมาก ควรใช้ร่วมกับเทรนด์และแนวรับแนวต้าน'},
+  {h:'Divergence',p:'<b>Bearish Divergence</b> = ราคาทำ Higher High แต่ RSI ทำ Lower High → แรงซื้อเริ่มอ่อน<br><b>Bullish Divergence</b> = ราคาทำ Lower Low แต่ RSI ทำ Higher Low → แรงขายเริ่มอ่อน'}],
+ Q:[['RSI = 82 ตีความว่าอย่างไร',['อยู่ในโซน Overbought','อยู่ในโซน Oversold','ราคากำลังจะเป็น 0','ตลาดปิด'],''],
+  ['RSI ต่ำกว่า 30 เรียกว่าอะไร',['Oversold','Overbought','Neutral','Divergence'],''],
+  ['ราคาทำ Higher High แต่ RSI ทำ Lower High เรียกว่าอะไร',['Bearish Divergence','Bullish Divergence','Golden Cross','Breakout'],''],
+  ['ราคาทำ Lower Low แต่ RSI ทำ Higher Low เรียกว่าอะไร',['Bullish Divergence','Bearish Divergence','Death Cross','Fakeout'],''],
+  ['RSI เหนือ 70 ระหว่างขาขึ้นแรง ควรทำอย่างไร',['ไม่ Sell สวนทันที ดูเทรนด์และแนวประกอบ','Sell ทันทีทุกครั้ง','ปิดคอม','เพิ่ม lot ฝั่ง Sell'],''],
+  ['ค่าเริ่มต้นของ RSI ใช้กี่แท่ง',['14','9','50','200'],'']]},
+{id:'i3',w:'w4',t:'MACD, Bollinger, ATR',ic:'🎛',n:7,glos:['MACD','Bollinger Bands','ATR'],
+ L:[{h:'MACD',p:'MACD = EMA12 − EMA26 มีเส้น <b>Signal</b> (EMA9 ของ MACD) และ Histogram<br>MACD ตัดขึ้นเหนือ Signal = โมเมนตัมขาขึ้น · ตัดลง = โมเมนตัมขาลง'},
+  {h:'Bollinger Bands',p:'เส้นกลาง SMA20 และเส้นบนล่างห่าง ±2 ส่วนเบี่ยงเบนมาตรฐาน ราคาส่วนใหญ่อยู่ในกรอบ<br>กรอบบีบแคบ (<b>Squeeze</b>) = ตลาดเงียบ มักตามด้วยการวิ่งแรง'},
+  {h:'ATR',p:'วัด<b>ความผันผวน</b>เฉลี่ยต่อแท่ง ไม่บอกทิศทาง<br>นิยมใช้วาง SL เช่น SL = 1.5 × ATR เพื่อไม่ให้ SL แคบจนโดนง่ายเกินไป'}],
+ Q:[['ATR ใช้วัดอะไร',['ความผันผวน','ทิศทางเทรนด์','Overbought','วอลุ่ม'],''],
+  ['Bollinger Bands บีบแคบ มักบอกอะไร',['ตลาดเงียบ อาจกำลังจะวิ่งแรง','เทรนด์จบแล้ว','ต้อง Buy','ราคาจะไม่ขยับอีก'],''],
+  ['MACD ตัดขึ้นเหนือเส้น Signal บอกอะไร',['โมเมนตัมขาขึ้นเพิ่มขึ้น','โมเมนตัมขาลง','ความผันผวนต่ำ','Overbought'],''],
+  ['การวาง SL โดยอิง ATR มีข้อดีอะไร',['SL เหมาะกับความผันผวนจริงของตลาด','SL จะไม่มีวันโดน','ไม่ต้องคำนวณ Lot','ได้กำไรแน่นอน'],''],
+  ['ค่าเริ่มต้นของ MACD คืออะไร',['12, 26, 9','14, 3, 3','20, 2','50, 200'],''],
+  ['Indicator ตัวไหน "ไม่" บอกทิศทางราคา',['ATR','EMA','MACD','SMA'],'ATR วัดแค่ขนาดการเคลื่อนไหว']]},
+/* ---------- W5 ---------- */
+{id:'r1',w:'w5',t:'ความเสี่ยงต่อไม้',ic:'🛡',n:8,gen:['size','size','sizeFx','size','sizeFx','size'],glos:['Position Sizing','Risk per Trade'],
+ L:[{h:'กฎ 1–2%',p:'นักเทรดมืออาชีพส่วนใหญ่เสี่ยง<b>ไม่เกิน 1–2% ของพอร์ตต่อไม้</b><br>ถ้าแพ้ติดกัน 10 ไม้ที่ 1% ยังเหลือเงินประมาณ 90% แต่ถ้าเสี่ยง 10% ต่อไม้ จะเหลือประมาณ 35%'},
+  {h:'สูตรคำนวณ Lot',p:'<b>Lot = (เงินทุน × %เสี่ยง) ÷ (ระยะ SL × มูลค่าต่อ 1 หน่วยราคาต่อ lot)</b><br>ทอง: พอร์ต $5,000 เสี่ยง 1% = $50 SL ห่าง $5<br>→ 50 ÷ (5 × 100) = <b>0.10 lot</b><br>Forex: เสี่ยง $50 SL 25 pips → 50 ÷ (25 × $10) = <b>0.20 lot</b>'},
+  {h:'ลำดับที่ถูกต้อง',p:'กำหนด SL จาก<b>กราฟ</b>ก่อน (ตรงไหนที่ไอเดียผิด) <b>แล้วค่อยคำนวณ lot</b><br>ไม่ใช่เลือก lot ก่อนแล้วบีบ SL ให้แคบ<br>💡 หน้า "ฝึกเทรด" มีช่อง % เสี่ยง ช่วยคำนวณ Lot ให้อัตโนมัติ'}],
+ Q:[['ทำไมควรเสี่ยงไม่เกิน 1–2% ต่อไม้',['เพื่อให้รอดจากการแพ้ติดกันได้','เพื่อให้ชนะทุกไม้','เพราะโบรกบังคับ','เพื่อลด Spread'],''],
+  ['ควรกำหนดอะไรก่อน ระหว่าง Lot กับ SL',['SL จากกราฟก่อน แล้วคำนวณ Lot','Lot ก่อน แล้วบีบ SL ให้พอดี','ไม่ต้องมี SL','เลือกอย่างไหนก่อนก็ได้'],'']]},
+{id:'r2',w:'w5',t:'R:R และ Expectancy',ic:'🎯',n:8,gen:['rr','be','exp','rr','be','exp'],glos:['Risk:Reward','Win Rate','Expectancy'],
+ L:[{h:'Risk:Reward',p:'<b>R:R</b> = ขาดทุนถ้าโดน SL เทียบกับกำไรถ้าถึง TP<br>เสี่ยง $50 เพื่อเป้า $100 = <b>1:2</b>'},
+  {h:'Win Rate ที่ต้องการ',p:'จุดคุ้มทุน = 1 ÷ (1 + R)<br>R:R 1:1 ต้องชนะเกิน <b>50%</b><br>R:R 1:2 ต้องชนะเกิน <b>33.3%</b><br>R:R 1:3 ต้องชนะเกิน <b>25%</b>'},
+  {h:'Expectancy',p:'<b>ผลเฉลี่ยต่อไม้ = (Win% × กำไรเฉลี่ย) − (Loss% × ขาดทุนเฉลี่ย)</b><br>ถ้าเป็นบวก แปลว่าระบบมีความได้เปรียบในระยะยาว แต่ต้องวัดจากหลายไม้ (100 ไม้ขึ้นไป) จึงพอเชื่อได้'}],
+ Q:[['R:R 1:2 หมายความว่าอะไร',['เสี่ยง 1 ส่วนเพื่อหวังกำไร 2 ส่วน','ชนะ 1 แพ้ 2','ใช้ Leverage 1:2','เปิดพร้อมกัน 2 ออเดอร์'],''],
+  ['ทำไมต้องดูผลจากหลายร้อยไม้ ไม่ใช่แค่ไม่กี่ไม้',['ผลไม่กี่ไม้อาจเป็นแค่โชค','เพราะโบรกกำหนด','เพราะ Spread','ไม่จำเป็นต้องดู'],'']]},
+{id:'r3',w:'w5',t:'Drawdown และการรักษาพอร์ต',ic:'📉',n:8,gen:['dd','dd','dd','dd','dd'],glos:['Drawdown','Max Drawdown'],
+ L:[{h:'Drawdown',p:'<b>Drawdown</b> = เงินลดลงจากจุดสูงสุดเท่าไร<br><b>Max Drawdown</b> = การลดลงมากที่สุดในประวัติ'},
+  {h:'คณิตศาสตร์ที่โหดร้าย',p:'ขาดทุน 10% ต้องกำไร <b>11.1%</b> ถึงจะคืนทุน<br>ขาดทุน 50% ต้องกำไร <b>100%</b><br>ขาดทุน 80% ต้องกำไร <b>400%</b><br>สูตร: กำไรที่ต้องการ = ขาดทุน ÷ (100 − ขาดทุน) × 100'},
+  {h:'วิธีป้องกัน',p:'ตั้ง<b>ขาดทุนสูงสุดต่อวัน</b> (เช่น 3%) ถึงแล้วหยุด · แพ้ติดกันหลายไม้ให้พักและลด lot · <b>ห้ามเพิ่ม lot เพื่อเอาคืน</b>'}],
+ Q:[['ทำไมการขาดทุนหนักถึงอันตราย',['ต้องใช้กำไรเป็น % สูงกว่ามากเพื่อกลับมาคืนทุน','เพราะโบรกจะปิดบัญชี','เพราะ Swap','ไม่อันตราย'],''],
+  ['หลังแพ้ติดกัน 4 ไม้ ควรทำอย่างไร',['พัก ทบทวน และลด lot','เพิ่ม lot เพื่อเอาคืน','เปลี่ยนระบบทันที','เทรดให้ถี่ขึ้น'],''],
+  ['การตั้งขาดทุนสูงสุดต่อวันมีไว้ทำไม',['หยุดก่อนที่อารมณ์จะพาเสียหนัก','เพื่อให้เทรดได้มากขึ้น','เพื่อลด Spread','โบรกบังคับ'],'']]},
+/* ---------- W6 ---------- */
+{id:'a1',w:'w6',t:'โครงสร้างตลาดแบบ SMC',ic:'🏗',n:8,glos:['BOS','CHoCH','Order Block','FVG','Liquidity Sweep'],
+ L:[{h:'Swing และโครงสร้าง',p:'<b>Swing High/Low</b> = ยอดและจุดต่ำที่สำคัญ<br>โครงสร้างขาขึ้น = HH-HL · ขาลง = LH-LL'},
+  {h:'BOS (Break of Structure)',p:'ราคาเบรก Swing <b>ในทิศเดียวกับเทรนด์</b> เช่น ขาขึ้นทำ Higher High ใหม่ = เทรนด์ไปต่อ'},
+  {h:'CHoCH (Change of Character)',p:'ราคาเบรก Swing <b>ฝั่งตรงข้าม</b>เป็นครั้งแรก เช่น ขาขึ้นแต่หลุด Higher Low ล่าสุด = สัญญาณแรกว่าเทรนด์อาจเปลี่ยน'},
+  {h:'Liquidity',p:'<b>Liquidity</b> = จุดที่มี Stop Loss กองอยู่ เช่น เหนือยอดที่เท่ากันหลายยอด (Equal Highs) หรือใต้จุดต่ำที่เท่ากัน<br>ราคามักวิ่งไป "กวาด" จุดเหล่านี้ (<b>Liquidity Sweep</b>) ก่อนกลับตัว'},
+  {h:'Order Block และ FVG',p:'<b>Order Block</b> = แท่งสุดท้ายฝั่งตรงข้ามก่อนราคาวิ่งแรง มักเป็นโซนที่ราคากลับมาทดสอบ<br><b>FVG (Fair Value Gap)</b> = ช่องว่างระหว่างไส้แท่งที่ 1 กับแท่งที่ 3 ที่เกิดจากการวิ่งแรง ราคามักย้อนกลับมาเติม'}],
+ Q:[['BOS ในขาขึ้นหมายถึงอะไร',['ราคาทำ Higher High ใหม่ เบรกยอดเดิม','ราคาหลุด Higher Low','ราคาเท่าเดิม','RSI ตัด 50'],''],
+  ['CHoCH คืออะไร',['การเบรกโครงสร้างฝั่งตรงข้ามครั้งแรก เป็นสัญญาณว่าเทรนด์อาจเปลี่ยน','การเบรกยอดตามเทรนด์','แท่ง Doji','ค่า Swap'],''],
+  ['Liquidity ในแนวคิด SMC มักหมายถึงอะไร',['จุดที่มี Stop Loss ของคนจำนวนมากกองอยู่','เงินในบัญชีเรา','Spread','Leverage'],''],
+  ['Fair Value Gap เกิดจากอะไร',['ราคาวิ่งแรงจนไส้แท่งที่ 1 กับแท่งที่ 3 ไม่ทับกัน','ตลาดปิดวันเสาร์อาทิตย์','RSI สูง','Spread กว้าง'],''],
+  ['Order Block คืออะไร',['แท่งสุดท้ายฝั่งตรงข้ามก่อนราคาวิ่งแรง','คำสั่ง Pending ทุกชนิด','แนวต้านรายวัน','การบล็อกบัญชี'],''],
+  ['ยอดที่เท่ากันหลายยอด (Equal Highs) มักดึงดูดราคาเพราะอะไร',['มี Stop Loss ของฝั่ง Sell กองอยู่เหนือยอด','มีข่าวออก','Spread แคบ','ไม่มีเหตุผล'],''],
+  ['ตลาดเป็นขาขึ้น แล้วราคาหลุด Higher Low ล่าสุดลงมา เรียกว่าอะไร',['CHoCH','BOS ขาขึ้น','Golden Cross','Inside Bar'],'']]},
+{id:'a2',w:'w6',t:'ช่วงเวลาตลาดและข่าว',ic:'🕐',n:7,glos:['Session','NFP','CPI','FOMC'],
+ L:[{h:'Session (เวลาไทยโดยประมาณ)',p:'<b>เอเชีย/โตเกียว</b> ~07:00–16:00<br><b>ลอนดอน</b> ~14:00–23:00<br><b>นิวยอร์ก</b> ~19:00–04:00<br>(เวลาเลื่อนประมาณ 1 ชั่วโมงตามช่วง Daylight Saving ของยุโรปและสหรัฐ)<br>ช่วงลอนดอนทับนิวยอร์ก (~19:00–23:00) มักผันผวนที่สุด'},
+  {h:'ข่าวแรงที่ต้องรู้',p:'<b>NFP</b> ตัวเลขการจ้างงานสหรัฐ (ปกติศุกร์แรกของเดือน)<br><b>CPI</b> ตัวเลขเงินเฟ้อ<br><b>FOMC</b> การประชุมกำหนดดอกเบี้ยของ Fed<br>ทองคำและคู่เงิน USD มักกระชากแรงช่วงข่าวเหล่านี้'},
+  {h:'ระวังช่วงข่าว',p:'Spread กว้าง เกิด Slippage กราฟสวิงทั้งสองทาง มือใหม่ควร<b>เลี่ยงเปิดออเดอร์ก่อนและหลังข่าวแรง</b> และเช็คปฏิทินเศรษฐกิจ (Economic Calendar) ทุกวัน'}],
+ Q:[['ช่วงเวลาไหนที่ตลาดมักผันผวนมากที่สุด',['ช่วงลอนดอนทับนิวยอร์ก','ช่วงเอเชียตอนเช้า','วันอาทิตย์','เที่ยงคืนถึงตีสอง'],''],
+  ['NFP คือข่าวอะไร',['ตัวเลขการจ้างงานนอกภาคเกษตรของสหรัฐ','ดอกเบี้ยยุโรป','ราคาน้ำมัน','GDP จีน'],''],
+  ['FOMC เกี่ยวกับอะไร',['การประชุมกำหนดนโยบายดอกเบี้ยของ Fed','ตัวเลขเงินเฟ้อญี่ปุ่น','การจ้างงานอังกฤษ','วันหยุดตลาด'],''],
+  ['สิ่งที่มักเกิดขึ้นช่วงข่าวแรงคืออะไร',['Spread กว้างและเกิด Slippage','Spread แคบลง','ราคาไม่ขยับ','Swap เป็นศูนย์'],''],
+  ['CPI คือข้อมูลอะไร',['ดัชนีราคาผู้บริโภค (เงินเฟ้อ)','อัตราการว่างงาน','ยอดขายบ้าน','ดุลการค้า'],''],
+  ['มือใหม่ควรเตรียมตัวรับข่าวอย่างไร',['เช็คปฏิทินเศรษฐกิจ และเลี่ยงเปิดออเดอร์ช่วงข่าวแรง','เปิด lot ใหญ่รอข่าว','ไม่ต้องสนใจข่าว','ลบ SL ก่อนข่าวออก'],'']]},
+{id:'a3',w:'w6',t:'จิตวิทยาการเทรด',ic:'🧘',n:7,glos:['FOMO','Revenge Trading','Overtrading'],
+ L:[{h:'ศัตรูตัวจริง',p:'<b>FOMO</b> กลัวตกรถจนไล่ราคา · <b>Revenge Trading</b> เทรดเอาคืนหลังแพ้ · <b>Overtrading</b> เทรดถี่เกินแผน · <b>ย้าย SL หนี</b> เพราะไม่ยอมแพ้'},
+  {h:'ยอมรับความไม่แน่นอน',p:'แม้ระบบดี ก็แพ้ติดกัน 5–10 ไม้ได้ ผลของแต่ละไม้แทบเป็นการสุ่ม สิ่งที่ควบคุมได้จริงคือ<b>การทำตามแผน</b>และ<b>ความเสี่ยงต่อไม้</b>'},
+  {h:'กิจวัตรที่ดี',p:'เทรดเฉพาะ Setup ที่อยู่ในแผน · จด Journal ทุกไม้รวมอารมณ์ · ไม่เทรดตอนเหนื่อย โกรธ หรือรีบ · ประเมินผลรายสัปดาห์ ไม่ใช่รายไม้'}],
+ Q:[['Revenge Trading คืออะไร',['เทรดเพื่อเอาคืนหลังขาดทุน','เทรดตามแผน','เทรดสวนเทรนด์','เทรดตอนข่าว'],''],
+  ['ราคาวิ่งไปแรงแล้วรีบไล่ Buy เพราะกลัวตกรถ คืออาการอะไร',['FOMO','มีวินัย','Hedging','Scalping'],''],
+  ['ราคาวิ่งเข้าใกล้ SL ควรทำอย่างไร',['ปล่อยตามแผน ไม่ย้าย SL หนี','ย้าย SL ออกไปไกลขึ้น','ลบ SL ทิ้ง','เปิดออเดอร์เพิ่มเพื่อถัวเฉลี่ย'],''],
+  ['แพ้ 5 ไม้ติดทั้งที่ทำตามแผน ควรคิดอย่างไร',['เกิดขึ้นได้ตามสถิติ ประเมินจากตัวอย่างหลายไม้','ระบบใช้ไม่ได้แน่นอน','เพิ่ม lot','เลิกเทรดทันที'],''],
+  ['สิ่งที่นักเทรดควบคุมได้จริงคืออะไร',['การทำตามแผนและความเสี่ยงต่อไม้','ผลแพ้ชนะของแต่ละไม้','ทิศทางตลาด','ข่าว'],''],
+  ['Overtrading คืออะไร',['เทรดบ่อยเกินกว่าที่แผนกำหนด','เทรดน้อยเกินไป','ใช้ SL กว้าง','ถือออเดอร์ข้ามคืน'],''],
+  ['ควรประเมินผลการเทรดอย่างไร',['ดูผลรวมหลายไม้ เช่น รายสัปดาห์หรือรายเดือน','ดูทีละไม้แล้วเปลี่ยนระบบทันที','ดูแค่ไม้ที่ชนะ','ไม่ต้องประเมิน'],'']]},
+{id:'a4',w:'w6',t:'แผนเทรดและ Journal',ic:'📝',n:6,glos:['Trading Plan','Backtest','Forward Test','Journal'],
+ L:[{h:'แผนเทรดต้องมีอะไร',p:'ตลาดและ TF ที่เทรด · เงื่อนไขเข้า (Setup) ที่ชัดจนคนอื่นทำตามได้ · จุดวาง SL/TP · % เสี่ยงต่อไม้ · ขาดทุนสูงสุดต่อวัน · ช่วงเวลาที่เทรดและไม่เทรด'},
+  {h:'ทดสอบก่อนใช้เงินจริง',p:'<b>Backtest</b> กับกราฟย้อนหลัง (หน้าฝึกเทรด) 100 ไม้ขึ้นไป → <b>Forward test</b> บนบัญชี Demo แบบเรียลไทม์ 1–2 เดือน → เงินจริงก้อนเล็ก เสี่ยงน้อย'},
+  {h:'Journal',p:'จดทุกไม้: เหตุผล รูปกราฟ อารมณ์ ผลลัพธ์ และบทเรียน แล้วทบทวนทุกสัปดาห์เพื่อหาว่าเสียเงินจากเรื่องอะไรซ้ำๆ<br>ใช้หน้า "ปฏิทิน" ของเว็บนี้บันทึกได้เลย'}],
+ Q:[['ข้อใด "ไม่ใช่" ส่วนที่ควรมีในแผนเทรด',['คำทำนายว่าพรุ่งนี้ราคาจะไปทางไหน','เงื่อนไขการเข้าเทรด','% เสี่ยงต่อไม้','ขาดทุนสูงสุดต่อวัน'],''],
+  ['ลำดับที่ปลอดภัยก่อนใช้เงินจริงคืออะไร',['Backtest → Demo (Forward test) → เงินจริงก้อนเล็ก','ใช้เงินจริงเลย','Demo 1 วัน แล้วใช้เงินจริงเต็มพอร์ต','ดูคลิปแล้วเทรดเลย'],''],
+  ['Forward test ต่างจาก Backtest อย่างไร',['ทดสอบแบบเรียลไทม์ในตลาดปัจจุบัน','ใช้กราฟย้อนหลัง','ไม่ต้องตั้ง SL','ใช้เงินจริงเต็มพอร์ต'],''],
+  ['ทำไมต้องจดอารมณ์ไว้ใน Journal',['เพื่อดูว่าอารมณ์แบบไหนทำให้เสียเงิน','เพื่อให้บันทึกยาวขึ้น','โบรกบังคับ','ไม่จำเป็น'],''],
+  ['เงื่อนไขเข้าเทรดที่ดีควรเป็นแบบไหน',['ชัดเจนจนคนอื่นทำตามแล้วได้ผลเหมือนกัน','ใช้ความรู้สึกตอนนั้น','เปลี่ยนทุกวัน','ดูจากกลุ่มแชท'],''],
+  ['Backtest ควรมีอย่างน้อยกี่ไม้ถึงพอเชื่อถือได้',['100 ไม้ขึ้นไป','5 ไม้','1 ไม้','ไม่ต้อง Backtest'],'ตัวอย่างน้อยเกินไป ผลอาจเป็นแค่โชค']]}
+];
+const GLOS={
+ 'Bid':'ราคาที่เราขายได้ (ฝั่งต่ำ)','Ask':'ราคาที่เราซื้อได้ (ฝั่งสูง)','Spread':'ส่วนต่างระหว่าง Ask กับ Bid เป็นต้นทุนการเปิดออเดอร์',
+ 'Long':'การเปิด Buy เพื่อทำกำไรเมื่อราคาขึ้น','Short':'การเปิด Sell เพื่อทำกำไรเมื่อราคาลง',
+ 'Pip':'หน่วยวัดการขยับของคู่เงิน ปกติ 0.0001 (คู่ JPY = 0.01)','Point':'ทศนิยมตำแหน่งสุดท้ายของราคา (คู่เงินทั่วไป 1 point = 0.1 pip)','Lot':'หน่วยขนาดออเดอร์ 1.00 = Standard, 0.10 = Mini, 0.01 = Micro',
+ 'Leverage':'อัตราทดที่ให้คุมสัญญาใหญ่ด้วยเงินประกันน้อย เช่น 1:100','Margin':'เงินประกันที่ถูกกันไว้เมื่อเปิดออเดอร์','Equity':'Balance รวมกำไร/ขาดทุนลอยตัว',
+ 'Balance':'เงินในบัญชีไม่รวมออเดอร์ที่เปิดอยู่','Free Margin':'Equity ลบ Margin ที่ใช้อยู่ ใช้เปิดออเดอร์ใหม่ได้','Margin Call':'การเตือนเมื่อ Margin Level ต่ำถึงระดับที่กำหนด',
+ 'Stop Out':'ระบบปิดออเดอร์อัตโนมัติเมื่อ Margin Level ต่ำเกินระดับที่โบรกกำหนด','Market Order':'คำสั่งซื้อขายทันทีที่ราคาตลาด',
+ 'Buy Limit':'ตั้งรอซื้อที่ราคาต่ำกว่าราคาปัจจุบัน','Sell Limit':'ตั้งรอขายที่ราคาสูงกว่าราคาปัจจุบัน','Buy Stop':'ตั้งรอซื้อที่ราคาสูงกว่าราคาปัจจุบัน (ตามเบรกขึ้น)','Sell Stop':'ตั้งรอขายที่ราคาต่ำกว่าราคาปัจจุบัน (ตามเบรกลง)',
+ 'Stop Loss':'จุดปิดขาดทุนอัตโนมัติ เมื่อไอเดียการเทรดผิด','Take Profit':'จุดปิดกำไรอัตโนมัติ','Slippage':'ได้ราคาจริงคลาดเคลื่อนจากราคาที่สั่ง','Swap':'ดอกเบี้ยเมื่อถือออเดอร์ข้ามคืน',
+ 'Candlestick':'แท่งเทียน แสดง Open High Low Close ของแต่ละช่วงเวลา','Body':'ตัวแท่งเทียน ช่วงระหว่างราคาเปิดกับราคาปิด','Wick':'ไส้เทียน ส่วนที่ยื่นไปถึงราคาสูงสุดหรือต่ำสุด','Timeframe':'ระยะเวลาของแท่งเทียน 1 แท่ง เช่น M15, H1, H4',
+ 'Trend':'ทิศทางหลักของราคา ขาขึ้นหรือขาลง','Higher High':'ยอดใหม่ที่สูงกว่ายอดเดิม สัญญาณขาขึ้น','Lower Low':'จุดต่ำใหม่ที่ต่ำกว่าเดิม สัญญาณขาลง','Range':'ตลาด Sideways ราคาวิ่งในกรอบ',
+ 'Support':'แนวรับ ระดับที่ราคาเคยลงมาแล้วเด้งขึ้น','Resistance':'แนวต้าน ระดับที่ราคาเคยขึ้นไปแล้วถูกกดลง','Breakout':'ราคาทะลุแนวรับหรือแนวต้านได้จริง','Fakeout':'ราคาทะลุแนวหลอกแล้วกลับเข้ากรอบ','Retest':'ราคากลับมาทดสอบแนวที่เพิ่งเบรก',
+ 'Moving Average':'เส้นค่าเฉลี่ยราคาย้อนหลัง N แท่ง','EMA':'ค่าเฉลี่ยที่ให้น้ำหนักราคาล่าสุดมากกว่า','Indicator':'เครื่องมือคำนวณจากราคาเพื่อช่วยวิเคราะห์',
+ 'RSI':'ดัชนีวัดแรงขึ้นลง 0–100 (70 = Overbought, 30 = Oversold)','Overbought':'ภาวะซื้อมากเกินไป เช่น RSI เกิน 70','Oversold':'ภาวะขายมากเกินไป เช่น RSI ต่ำกว่า 30','Divergence':'ราคากับ Indicator วิ่งสวนทางกัน บอกแรงที่อ่อนลง',
+ 'MACD':'Indicator โมเมนตัมจากผลต่าง EMA12 กับ EMA26','Bollinger Bands':'กรอบราคา SMA20 ± 2 ส่วนเบี่ยงเบนมาตรฐาน','ATR':'ค่าเฉลี่ยความผันผวนต่อแท่ง',
+ 'Position Sizing':'การคำนวณขนาด lot ให้ความเสี่ยงตรงตามที่กำหนด','Risk per Trade':'% ของพอร์ตที่ยอมเสียได้ต่อ 1 ไม้','Risk:Reward':'อัตราส่วนขาดทุนที่เสี่ยงเทียบกับกำไรที่คาดหวัง',
+ 'Win Rate':'% ของไม้ที่ชนะจากทั้งหมด','Expectancy':'ผลกำไรเฉลี่ยต่อไม้ในระยะยาว','Drawdown':'การลดลงของเงินทุนจากจุดสูงสุด','Max Drawdown':'การลดลงจากจุดสูงสุดมากที่สุดในประวัติ',
+ 'BOS':'Break of Structure การเบรกโครงสร้างตามทิศเทรนด์','CHoCH':'Change of Character การเบรกโครงสร้างฝั่งตรงข้ามครั้งแรก','Order Block':'แท่งสุดท้ายฝั่งตรงข้ามก่อนราคาวิ่งแรง',
+ 'FVG':'Fair Value Gap ช่องว่างราคาจากการวิ่งแรง','Liquidity Sweep':'ราคาวิ่งไปกวาด Stop Loss ที่กองอยู่ก่อนกลับตัว',
+ 'Session':'ช่วงเวลาเปิดตลาดหลัก เอเชีย ลอนดอน นิวยอร์ก','NFP':'ตัวเลขการจ้างงานนอกภาคเกษตรของสหรัฐ','CPI':'ดัชนีราคาผู้บริโภค ใช้วัดเงินเฟ้อ','FOMC':'คณะกรรมการ Fed ที่ประชุมกำหนดดอกเบี้ยสหรัฐ',
+ 'FOMO':'ความกลัวตกรถจนไล่ราคา','Revenge Trading':'การเทรดเพื่อเอาคืนหลังขาดทุน','Overtrading':'การเทรดถี่เกินแผน',
+ 'Trading Plan':'กฎการเทรดที่เขียนไว้ล่วงหน้า','Backtest':'การทดสอบระบบกับข้อมูลย้อนหลัง','Forward Test':'การทดสอบระบบแบบเรียลไทม์ เช่น บนบัญชี Demo','Journal':'บันทึกการเทรดทุกไม้เพื่อทบทวน',
+ 'Commission':'ค่าธรรมเนียมต่อ lot ที่บางบัญชีเก็บ'
+};
+
+/* ===== Trading Academy: engine ===== */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const r2=v=>Math.round(v*100)/100,money=v=>(v<0?'−':'+')+'$'+fmt(Math.abs(v),2),usd=v=>'$'+fmt(v,2),num=v=>String(+(+v).toFixed(2));
+function uniq(c){const o=[];c.forEach(x=>{if(x!=null&&!o.includes(x))o.push(x)});return o.slice(0,4)}
+const gauss=()=>(Math.random()+Math.random()+Math.random()-1.5)/1.5;
+
+/* ---------- calc generators ---------- */
+const GEN={
+ pipCount(){const p1=Math.round((1.05+Math.random()*.3)*1e4)/1e4,pp=ri(5,90),up=Math.random()<.5,p2=Math.round((p1+(up?pp:-pp)/1e4)*1e4)/1e4;
+  return{q:'EURUSD ขยับจาก '+p1.toFixed(4)+' ไปเป็น '+p2.toFixed(4)+' คือกี่ pips',o:uniq([pp+' pips',pp*10+' pips',num(pp/10)+' pips',(pp+ri(3,9))+' pips',pp*100+' pips']),e:'|'+p2.toFixed(4)+' − '+p1.toFixed(4)+'| = '+(pp/1e4).toFixed(4)+' ÷ 0.0001 = '+pp+' pips'}},
+ goldPL(){const lot=pk([0.01,0.02,0.05,0.1,0.2,0.3,0.5,1]),e=ri(1900,2800)+pk([0,.5]),mv=pk([.5,1,1.5,2,3,4,5,6,8,10,12,15])*(Math.random()<.5?1:-1),sd=pk(['Buy','Sell']),x=e+mv,pl=r2((sd==='Buy'?mv:-mv)*100*lot);
+  return{q:sd+' ทอง '+lot+' lot ที่ '+fmt(e,2)+' แล้วปิดที่ '+fmt(x,2)+' ได้ผลเท่าไร',o:uniq([money(pl),money(-pl),money(pl*10),money(pl/10),money(pl*2)]),e:'ราคาขยับ '+(mv>0?'+':'')+mv+' × 100 ออนซ์ × '+lot+' lot'+(sd==='Sell'?' (Sell ได้กำไรเมื่อราคาลง จึงกลับเครื่องหมาย)':'')+' = '+money(pl)}},
+ fxPL(){const pr=pk([['EURUSD',1.05,1.15],['GBPUSD',1.22,1.33],['AUDUSD',.62,.70]]),lot=pk([0.05,0.1,0.2,0.5,1,2]),pp=ri(8,80),up=Math.random()<.5,sd=pk(['Buy','Sell']),e=Math.round((pr[1]+Math.random()*(pr[2]-pr[1]))*1e4)/1e4,x=Math.round((e+(up?pp:-pp)/1e4)*1e4)/1e4,pl=r2(((sd==='Buy')===up?1:-1)*pp*10*lot);
+  return{q:sd+' '+pr[0]+' '+lot+' lot ที่ '+e.toFixed(4)+' แล้วปิดที่ '+x.toFixed(4)+' ได้ผลเท่าไร',o:uniq([money(pl),money(-pl),money(pl*10),money(pl/10),money(pl*2)]),e:pp+' pips × $10 ต่อ pip ต่อ lot × '+lot+' lot = '+usd(Math.abs(pl))+' · '+(pl>0?'ราคาไปทางเดียวกับออเดอร์ = กำไร':'ราคาสวนทางออเดอร์ = ขาดทุน')}},
+ spreadCost(){const s=pk([.6,.8,1,1.2,1.5,2]),lot=pk([0.1,0.5,1,2]),n=pk([1,20,100]),c=r2(s*10*lot*n);
+  return{q:'EURUSD มี Spread '+s+' pips เปิดออเดอร์ '+lot+' lot'+(n>1?' ถ้าเทรดแบบนี้ '+n+' ไม้ เสียค่า Spread รวมเท่าไร':' เสียค่า Spread เท่าไร'),o:uniq([usd(c),usd(c*10),usd(c/10),usd(c*2),usd(c/2)]),e:s+' pips × $10 × '+lot+' lot'+(n>1?' × '+n+' ไม้':'')+' = '+usd(c)}},
+ marginFx(){const p=Math.round((1.05+Math.random()*.25)*1e4)/1e4,lot=pk([0.1,0.5,1,2]),lv=pk([50,100,200,500]),m=r2(lot*1e5*p/lv);
+  return{q:'EURUSD ราคา '+p.toFixed(4)+' เปิด '+lot+' lot ด้วย Leverage 1:'+lv+' ต้องใช้ Margin เท่าไร',o:uniq([usd(m),usd(m*10),usd(m/10),usd(lot*1e5*p),usd(m*2)]),e:'มูลค่าสัญญา '+lot+' × 100,000 × '+p.toFixed(4)+' = '+usd(lot*1e5*p)+' ÷ '+lv+' = '+usd(m)}},
+ marginGold(){const p=ri(1900,2800),lot=pk([0.01,0.1,0.5,1]),lv=pk([100,200,500,1000]),m=r2(lot*100*p/lv);
+  return{q:'ทองราคา '+fmt(p,0)+' เปิด '+lot+' lot ด้วย Leverage 1:'+lv+' ต้องใช้ Margin เท่าไร',o:uniq([usd(m),usd(m*10),usd(m/10),usd(lot*100*p),usd(m*2)]),e:'มูลค่าสัญญา '+lot+' × 100 ออนซ์ × '+p+' = '+usd(lot*100*p)+' ÷ '+lv+' = '+usd(m)}},
+ size(){let bal,r,sl,lot;do{bal=pk([1000,2000,3000,5000,10000,20000]);r=pk([.5,1,2]);sl=pk([2,2.5,3,4,5,8,10]);lot=Math.floor(bal*r/100/(sl*100)*100)/100}while(lot<.02);
+  const f=x=>x.toFixed(2)+' lot';return{q:'พอร์ต $'+fmt(bal,0)+' เสี่ยง '+r+'% ต่อไม้ เทรดทองโดย SL ห่าง $'+sl+' ควรเปิดกี่ lot',o:uniq([f(lot),f(lot*10),f(lot*2),f(Math.max(.01,Math.floor(lot*50)/100)),f(lot+.05)]),e:'เงินที่ยอมเสีย = '+fmt(bal,0)+' × '+r+'% = $'+fmt(bal*r/100,2)+' → ÷ ($'+sl+' × 100) = '+lot.toFixed(2)+' lot (ปัดลง)'}},
+ sizeFx(){let bal,r,sl,lot;do{bal=pk([1000,2000,5000,10000]);r=pk([.5,1,2]);sl=pk([10,15,20,25,30,40,50]);lot=Math.floor(bal*r/100/(sl*10)*100)/100}while(lot<.02);
+  const f=x=>x.toFixed(2)+' lot';return{q:'พอร์ต $'+fmt(bal,0)+' เสี่ยง '+r+'% ต่อไม้ เทรด EURUSD โดย SL '+sl+' pips ควรเปิดกี่ lot',o:uniq([f(lot),f(lot*10),f(lot*2),f(Math.max(.01,Math.floor(lot*50)/100)),f(lot+.1)]),e:'เงินที่ยอมเสีย $'+fmt(bal*r/100,2)+' ÷ ('+sl+' pips × $10) = '+lot.toFixed(2)+' lot'}},
+ rr(){const sd=pk(['Buy','Sell']),e=ri(1900,2800),s=pk([2,3,4,5,6]),R=pk([1,1.5,2,2.5,3]),t=s*R,sl=sd==='Buy'?e-s:e+s,tp=sd==='Buy'?e+t:e-t,f=x=>'1:'+num(x);
+  return{q:sd+' ทองที่ '+fmt(e,0)+' ตั้ง SL '+fmt(sl,0)+' และ TP '+fmt(tp,1)+' R:R เท่ากับเท่าไร',o:uniq([f(R),f(1/R),f(R+1),f(R*2),f(R+.5)]),e:'เสี่ยง $'+s+' เพื่อกำไร $'+num(t)+' → '+num(t)+' ÷ '+s+' = '+num(R)+' จึงเป็น '+f(R)}},
+ be(){const R=pk([1,1.5,2,3,4]),b=100/(1+R),f=x=>fmt(x,1)+'%';return{q:'ถ้าทุกไม้ใช้ R:R 1:'+R+' ต้องมี Win Rate อย่างน้อยเท่าไรจึงจะเท่าทุน (ไม่รวมต้นทุน)',o:uniq([f(b),f(100-b),f(50),f(100/R),f(b/2)]),e:'จุดคุ้มทุน = 1 ÷ (1 + '+R+') = '+f(b)}},
+ exp(){let wr,aw,al,E;do{wr=pk([30,35,40,45,50,55,60]);aw=pk([100,150,200,250,300]);al=pk([80,100,120,150]);E=r2(wr/100*aw-(1-wr/100)*al)}while(Math.abs(E)<1||aw===al);
+  return{q:'ระบบชนะ '+wr+'% กำไรเฉลี่ย $'+aw+' ขาดทุนเฉลี่ย $'+al+' ผลเฉลี่ยต่อไม้ (Expectancy) เท่าไร',o:uniq([money(E),money(wr/100*aw),money(aw-al),money(-E),money(E*2)]),e:'('+wr+'% × '+aw+') − ('+(100-wr)+'% × '+al+') = '+num(wr/100*aw)+' − '+num((1-wr/100)*al)+' = '+money(E)+' ต่อไม้ '+(E>0?'(ระบบได้เปรียบ)':'(ระบบเสียเปรียบ)')}},
+ dd(){const l=pk([10,20,25,30,40,50,60,75,80]),g=l/(100-l)*100,f=x=>fmt(x,1)+'%';return{q:'พอร์ตขาดทุนไป '+l+'% ต้องทำกำไรกี่ % จึงจะกลับมาเท่าทุน',o:uniq([f(g),f(l),f(l*1.5),f(g*2),f(l/2)]),e:l+' ÷ (100 − '+l+') × 100 = '+f(g)+' ยิ่งขาดทุนมาก ยิ่งกลับมายาก'}}
+};
+
+/* ---------- synthetic charts ---------- */
+const CN={doji:'Doji',hammer:'Hammer',star:'Shooting Star',maru:'Marubozu',bueng:'Bullish Engulfing',beeng:'Bearish Engulfing',mstar:'Morning Star',estar:'Evening Star',inside:'Inside Bar'};
+const CEX={doji:'เปิดและปิดเกือบเท่ากัน = ตลาดลังเล',hammer:'หลังขาลง ตัวแท่งเล็กด้านบน ไส้ล่างยาว = แรงซื้อดันกลับ สัญญาณกลับตัวขึ้น',star:'หลังขาขึ้น ไส้บนยาว ตัวแท่งเล็กด้านล่าง = แรงขายกดกลับ สัญญาณกลับตัวลง',maru:'ตัวแท่งยาวแทบไม่มีไส้ = ฝั่งเดียวคุมตลาดทั้งแท่ง',bueng:'แท่งเขียวกลืนตัวแท่งแดงก่อนหน้า หลังขาลง = กลับตัวขึ้น',beeng:'แท่งแดงกลืนตัวแท่งเขียวก่อนหน้า หลังขาขึ้น = กลับตัวลง',mstar:'แดงใหญ่ → แท่งเล็ก → เขียวใหญ่ หลังขาลง = กลับตัวขึ้น',estar:'เขียวใหญ่ → แท่งเล็ก → แดงใหญ่ หลังขาขึ้น = กลับตัวลง',inside:'แท่งหลังอยู่ในกรอบของแท่งก่อน = ตลาดบีบตัว'};
+const PN={dtop:'Double Top',dbot:'Double Bottom',hs:'Head & Shoulders',ihs:'Inverse Head & Shoulders',asc:'Ascending Triangle',desc:'Descending Triangle',flag:'Bull Flag'};
+const PEX={dtop:'ยอด 2 ยอดใกล้กันแล้วทำ New High ไม่ผ่าน = กลับตัวลง',dbot:'จุดต่ำ 2 จุดใกล้กันแล้วไม่หลุดลงไปต่อ = กลับตัวขึ้น',hs:'ไหล่-หัว-ไหล่ ยอดกลางสูงสุด = กลับตัวลง',ihs:'ไหล่-หัว-ไหล่แบบกลับหัว จุดต่ำกลางต่ำสุด = กลับตัวขึ้น',asc:'ยอดราบ ฐานยกตัวสูงขึ้น มักเบรกขึ้น',desc:'ฐานราบ ยอดต่ำลงเรื่อยๆ มักเบรกลง',flag:'วิ่งขึ้นแรง พักเป็นกรอบเอียงลง แล้ววิ่งต่อ = ต่อเนื่องเทรนด์'};
+const PP={dtop:[[0,96],[.22,110],[.42,102],[.62,110],[.82,101],[1,97]],hs:[[0,95],[.14,105],[.26,100],[.43,113],[.6,100],[.74,105],[.88,98],[1,94]],asc:[[0,96],[.15,110],[.3,100],[.45,110],[.6,104],[.74,110],[.86,107],[1,114]],flag:[[0,90],[.3,112],[.42,109],[.5,111],[.62,107],[.7,109],[.8,106],[1,117]]};
+const mir=p=>p.map(x=>[x[0],200-x[1]]);PP.dbot=mir(PP.dtop);PP.ihs=mir(PP.hs);PP.desc=mir(PP.asc);
+function synth(pts,n,noise){const B=ri(1500,3000),k=B*.0025,v=k*(noise||.5),cl=[];
+ for(let j=0;j<n;j++){const x=j/(n-1);let s=0;while(s<pts.length-2&&x>pts[s+1][0])s++;const a=pts[s],b=pts[s+1],y=a[1]+(b[1]-a[1])*((x-a[0])/((b[0]-a[0])||1));cl.push(B+(y-100)*k+gauss()*v)}
+ const bars=[];let pc=cl[0]-gauss()*v;cl.forEach((c,j)=>{const o=pc,h=Math.max(o,c)+Math.abs(gauss())*v*.8,l=Math.min(o,c)-Math.abs(gauss())*v*.8;bars.push({o,h,l,c});pc=c});return{bars,B,k}}
+const jit=p=>p.map((x,j)=>j&&j<p.length-1?[x[0],x[1]+gauss()*.8]:x);
+function zig(up){const pts=[[0,100]];let y=100,legs=ri(6,8);for(let j=1;j<=legs;j++){y+=(j%2?1:-1)*(j%2?ri(6,10):ri(2,5));pts.push([j/legs,y])}return up?pts:mir(pts)}
+function cpat(t){const ctx=['hammer','bueng','mstar'].includes(t)?'down':['star','beeng','estar'].includes(t)?'up':pk(['up','down']),S=synth(ctx==='up'?[[0,96],[.4,103],[.55,101],[1,110]]:[[0,110],[.4,103],[.55,105],[1,96]],22,.45),b=S.bars,a=b.reduce((s,x)=>s+x.h-x.l,0)/b.length,L=b[b.length-1].c,add=(o,c,h,l)=>b.push({o,c,h:Math.max(h,o,c),l:Math.min(l,o,c)}),n0=b.length;
+ if(t==='doji'){const c=L+a*.02;add(L,c,Math.max(L,c)+a*.8,Math.min(L,c)-a*.8)}
+ else if(t==='hammer'){const c=L+a*.3;add(L,c,c+a*.05,L-a*1.4)}
+ else if(t==='star'){const c=L-a*.3;add(L,c,L+a*1.4,c-a*.05)}
+ else if(t==='maru'){const d=ctx==='up'?1:-1,c=L+d*a*1.9;add(L,c,Math.max(L,c)+a*.02,Math.min(L,c)-a*.02)}
+ else if(t==='bueng'){const c1=L-a*.6;add(L,c1,L+a*.1,c1-a*.1);const o2=c1-a*.05,c2=L+a*.45;add(o2,c2,c2+a*.1,o2-a*.1)}
+ else if(t==='beeng'){const c1=L+a*.6;add(L,c1,c1+a*.1,L-a*.1);const o2=c1+a*.05,c2=L-a*.45;add(o2,c2,o2+a*.1,c2-a*.1)}
+ else if(t==='mstar'){const c1=L-a*1.4;add(L,c1,L+a*.1,c1-a*.1);const o2=c1-a*.1,c2=o2+a*.08;add(o2,c2,c2+a*.25,o2-a*.25);const o3=c2+a*.05,c3=L-a*.25;add(o3,c3,c3+a*.1,o3-a*.1)}
+ else if(t==='estar'){const c1=L+a*1.4;add(L,c1,c1+a*.1,L-a*.1);const o2=c1+a*.1,c2=o2-a*.08;add(o2,c2,o2+a*.25,c2-a*.25);const o3=c2-a*.05,c3=L+a*.25;add(o3,c3,o3+a*.1,c3-a*.1)}
+ else if(t==='inside'){const d=ctx==='up'?1:-1,c1=L+d*a*1.2;add(L,c1,Math.max(L,c1)+a*.3,Math.min(L,c1)-a*.3);const m=(L+c1)/2;add(m+a*.15*d,m-a*.15*d,m+a*.35,m-a*.35)}
+ return{bars:b,mk:Array.from({length:b.length-n0},(_,j)=>n0+j)}}
+Object.assign(GEN,{
+ cs1(){const t=pk(['doji','hammer','star','maru']);return{q:'แท่งที่มีลูกศรชี้คือรูปแบบอะไร',o:uniq([CN[t]].concat(shuf(['doji','hammer','star','maru','inside'].filter(x=>x!==t)).map(x=>CN[x]))),e:CN[t]+': '+CEX[t],ch:cpat(t)}},
+ cs2(){const t=pk(['bueng','beeng','mstar','estar','inside']);return{q:'กลุ่มแท่งที่มีลูกศรชี้คือรูปแบบอะไร',o:uniq([CN[t]].concat(shuf(['bueng','beeng','mstar','estar','inside','doji'].filter(x=>x!==t)).map(x=>CN[x]))),e:CN[t]+': '+CEX[t],ch:cpat(t)}},
+ trend(){const t=pk(['up','down','side']),N={up:'ขาขึ้น (Uptrend)',down:'ขาลง (Downtrend)',side:'Sideways (วิ่งในกรอบ)'},E={up:'ยอดและจุดต่ำยกตัวสูงขึ้นเรื่อยๆ (HH + HL)',down:'ยอดและจุดต่ำต่ำลงเรื่อยๆ (LH + LL)',side:'ยอดและจุดต่ำอยู่ระดับเดิม ราคาวิ่งในกรอบ'};
+  const pts=t==='side'?[[0,104],[.14,110],[.28,100],[.42,110],[.57,100],[.71,110],[.86,100],[1,105]]:jit(zig(t==='up'));return{q:'กราฟนี้เป็นเทรนด์แบบไหน',o:uniq([N[t],N.up,N.down,N.side]),e:E[t],ch:{bars:synth(pts,60,.6).bars}}},
+ sr(){const S=synth(jit([[0,104],[.14,110],[.28,100],[.42,110],[.57,100],[.71,110],[.86,100],[1,105]]),60,.45),hi=S.B+10*S.k,lo=S.B,mid=S.B+5*S.k,L=shuf(['A','B','C']),ln=[{p:hi,l:L[0]},{p:mid,l:L[1]},{p:lo,l:L[2]}],res=Math.random()<.5;
+  return{q:'เส้นไหนคือ'+(res?'แนวต้าน':'แนวรับ'),o:uniq(['เส้น '+(res?L[0]:L[2]),'เส้น '+L[1],'เส้น '+(res?L[2]:L[0])]),e:res?'แนวต้านคือระดับด้านบนที่ราคาขึ้นไปชนแล้วถูกกดลงหลายครั้ง':'แนวรับคือระดับด้านล่างที่ราคาลงมาแล้วเด้งขึ้นหลายครั้ง',ch:{bars:S.bars,lines:ln}}},
+ pat(){const t=pk(Object.keys(PN));return{q:'กราฟนี้เป็น Chart Pattern แบบไหน',o:uniq([PN[t]].concat(shuf(Object.keys(PN).filter(x=>x!==t)).map(x=>PN[x]))),e:PN[t]+': '+PEX[t],ch:{bars:synth(jit(PP[t]),64,.4).bars}}}
+});
+const DEMO={up:()=>({bars:synth(zig(true),50,.6).bars}),down:()=>({bars:synth(zig(false),50,.6).bars}),side:()=>({bars:synth([[0,104],[.14,110],[.28,100],[.42,110],[.57,100],[.71,110],[.86,100],[1,105]],50,.5).bars})};
+['doji','hammer','star','maru','bueng','beeng','mstar','inside'].forEach(t=>DEMO[t]=()=>cpat(t));['dtop','hs','asc','flag'].forEach(t=>DEMO[t]=()=>({bars:synth(PP[t],64,.35).bars}));
+let QCH=[];
+function qchart(el,spec){const cs=getComputedStyle(document.documentElement),c=n=>cs.getPropertyValue(n).trim(),LCx=window.LightweightCharts;if(!LCx){el.innerHTML='<div class="k">โหลดกราฟไม่สำเร็จ</div>';return}
+ const ch=LCx.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:c('--card')},textColor:c('--mu'),fontSize:11,attributionLogo:false},grid:{vertLines:{visible:false},horzLines:{color:c('--bd')}},handleScroll:false,handleScale:false,crosshair:{vertLine:{visible:false},horzLine:{visible:false}},timeScale:{visible:false,rightOffset:3},rightPriceScale:{visible:!!spec.lines,borderVisible:false}});QCH.push(ch);
+ const s=ch.addSeries(LCx.CandlestickSeries,{upColor:'#089981',downColor:'#f23645',borderVisible:false,wickUpColor:'#089981',wickDownColor:'#f23645',priceLineVisible:false,lastValueVisible:false});
+ const T0=1700000000;s.setData(spec.bars.map((b,j)=>({time:T0+j*3600,open:b.o,high:b.h,low:b.l,close:b.c})));
+ if(spec.mk&&spec.mk.length)try{LCx.createSeriesMarkers(s,[{time:T0+spec.mk[spec.mk.length-1]*3600,position:'aboveBar',color:'#f7a600',shape:'arrowDown',text:spec.mk.length>1?'กลุ่มนี้':'แท่งนี้'}].concat(spec.mk.length>1?[{time:T0+spec.mk[0]*3600,position:'aboveBar',color:'#f7a600',shape:'arrowDown',text:''}]:[]).sort((a,b)=>a.time-b.time))}catch(e){}
+ (spec.lines||[]).forEach(x=>s.createPriceLine({price:x.p,color:'#f7a600',lineWidth:2,lineStyle:0,axisLabelVisible:true,title:x.l}));ch.timeScale().fitContent()}
+function clearQ(){QCH.forEach(c=>{try{c.remove()}catch(e){}});QCH=[]}
+
+/* ---------- profile ---------- */
+const AP0=()=>({xp:0,done:{},wrong:[],streak:0,last:'',ans:0,ok:0});
+let AP=(()=>{try{return Object.assign(AP0(),JSON.parse(localStorage.getItem('academy_v1')||'{}'))}catch(e){return AP0()}})();
+function saveA(){try{localStorage.setItem('academy_v1',JSON.stringify(AP))}catch(e){}}
+const passed=id=>!!(AP.done[id]&&AP.done[id].st>0);
+const unlocked=k=>k===0||passed(LV[k-1].id)||passed(LV[k].id);
+const aLv=x=>Math.floor(Math.sqrt(x/60))+1,ATT=['มือใหม่หัดเทรด','นักเรียนเทรด','นักอ่านกราฟ','ผู้คุมความเสี่ยง','นักวางแผน','เทรดเดอร์ฝึกหัด','พร้อมลงสนาม'],AAV=['🐣','🐥','🦊','🐺','🦅','🐉','👑'];
+function bumpStreak(){const d=today();if(AP.last!==d){AP.streak=AP.last===yday()?AP.streak+1:1;AP.last=d}}
+
+/* ---------- question building ---------- */
+function mkQ(q,opts,e,ch,key){const o=shuf(opts);return{q,o,a:o.indexOf(opts[0]),e,ch,key}}
+function qStatic(L,k){const s=L.Q[k];return mkQ(s[0],s[1],s[2],null,{t:'s',l:L.id,i:k})}
+function qGen(g){const r=GEN[g]();return mkQ(r.q,r.o,r.e,r.ch,{t:'g',g})}
+const GK=Object.keys(GLOS);
+function qVoc(w){const others=shuf(GK.filter(x=>x!==w)).slice(0,3);if(Math.random()<.5)return mkQ('"'+w+'" หมายถึงอะไร',[GLOS[w]].concat(others.map(x=>GLOS[x])),w+' = '+GLOS[w],null,{t:'v',w});return mkQ('คำไหนตรงกับความหมายนี้: "'+GLOS[w]+'"',[w].concat(others),w+' = '+GLOS[w],null,{t:'v',w})}
+function fromKey(k){if(k.t==='s'){const L=LV.find(x=>x.id===k.l);return L&&L.Q[k.i]?qStatic(L,k.i):null}if(k.t==='g')return GEN[k.g]?qGen(k.g):null;if(k.t==='v')return GLOS[k.w]?qVoc(k.w):null;return null}
+function buildLv(L,n){n=n||L.n||8;const it=[],gens=shuf(L.gen||[]),gl=shuf(L.glos||[]),st=shuf(L.Q.map((_,k)=>k));
+ const nG=Math.min(gens.length,Math.ceil(n*.6));gens.slice(0,nG).forEach(g=>it.push(qGen(g)));gl.slice(0,Math.min(2,gl.length)).forEach(w=>it.push(qVoc(w)));
+ for(const k of st){if(it.length>=n)break;it.push(qStatic(L,k))}
+ let g=0;while(it.length<n&&(gens.length||gl.length)){if(gens.length)it.push(qGen(gens[g++%gens.length]));else it.push(qVoc(pk(gl)))}
+ return shuf(it).slice(0,n)}
+
+/* ---------- screens ---------- */
+let QZ=null;
+function acaBoot(){acaHome()}
+async function acaHome(){stop();clearQ();QZ=null;scr('aca');const tot=LV.length,pc=LV.filter(x=>passed(x.id)).length,stars=LV.reduce((s,x)=>s+(AP.done[x.id]?AP.done[x.id].st:0),0),l=aLv(AP.xp),a=60*(l-1)*(l-1),b=60*l*l,k=Math.min(l-1,6),alive=AP.last===today()||AP.last===yday();
+ let tr=[];try{tr=(await dbAll('trades')).filter(t=>!t.game)}catch(e){}const last=tr.slice(-100),net=last.reduce((s,t)=>s+(+t.pnl||0),0),h=(P&&P.hist||[]).slice(-10),disc=h.length>=5?h.reduce((s,x)=>s+x.pct,0)/h.length:0;
+ const C=[[pc===tot,'ผ่านบทเรียนครบทุกด่าน ('+pc+'/'+tot+')'],[tr.length>=100,'ฝึกในหน้า "ฝึกเทรด" ครบ 100 ไม้ (ตอนนี้ '+tr.length+')'],[tr.length>=100&&net>0,'ผล 100 ไม้ล่าสุดเป็นบวก'+(tr.length?' ('+money(net)+')':'')],[disc>=80,'คะแนนวินัยเฉลี่ย ≥ 80% ในสนามฝึกวินัย'+(h.length?' (ตอนนี้ '+Math.round(disc)+'%)':'')]];
+ const rd=Math.round(40*pc/tot+30*Math.min(tr.length/100,1)+15*(C[2][0]?1:0)+15*(C[3][0]?1:0));
+ let H='<div class="card ahud"><div class="av">'+AAV[k]+'</div><div style="flex:1;min-width:0"><b>Lv.'+l+' '+ATT[k]+'</b><div class="bar"><i style="width:'+Math.min(100,(AP.xp-a)/(b-a)*100)+'%"></i></div><div class="k">'+AP.xp+' XP · ⭐ '+stars+'/'+tot*3+(AP.ans?' · ตอบถูก '+Math.round(AP.ok/AP.ans*100)+'%':'')+'</div></div><div class="fire">🔥 '+(alive?AP.streak:0)+'<div class="k">วันต่อเนื่อง</div></div></div>';
+ H+='<div class="card"><div class="rdh"><div class="ring" style="--p:'+rd+'"><span>'+rd+'%</span></div><div><b>ความพร้อมเทรดจริง</b><div class="k">วัดจากความรู้ + ผลฝึกจริง ไม่ใช่ความรู้สึก</div></div></div>'+C.map(x=>'<div class="ck'+(x[0]?' ok':'')+'">'+(x[0]?'✅':'⬜')+' '+x[1]+'</div>').join('')+(C.every(x=>x[0])?'<div class="tip">🎉 พร้อมขั้นต่อไปแล้ว: ทดลองบนบัญชี <b>Demo</b> แบบเรียลไทม์ 1–2 เดือน และบันทึกทุกไม้ในหน้า "ปฏิทิน" ก่อนใช้เงินจริงก้อนเล็ก</div>':'')+'</div>';
+ H+='<div class="qa"><button class="qb" onclick="startMode(\'review\')">🔁<b>ทบทวนข้อผิด</b><span>'+AP.wrong.length+' ข้อ</span></button><button class="qb" onclick="startMode(\'mix\')">⚡<b>ฝึกด่วน</b><span>10 ข้อจากที่เรียนแล้ว</span></button><button class="qb" onclick="glossary()">📖<b>คลังคำศัพท์</b><span>'+GK.length+' คำ</span></button></div>';
+ let firstLocked=LV.findIndex((x,i)=>!unlocked(i));
+ WORLDS.forEach(W=>{const ls=LV.map((x,i)=>[x,i]).filter(z=>z[0].w===W.id),dn=ls.filter(z=>passed(z[0].id)).length,open=unlocked(ls[0][1]);
+  H+='<div class="card world'+(open?'':' wl')+'"><div class="wh"><span class="wi">'+W.ic+'</span><div style="flex:1"><b>'+W.t+'</b><div class="k">'+W.d+'</div></div><span class="k">'+dn+'/'+ls.length+'</span></div><div class="nodes">'+
+  ls.map(([L,i])=>{const u=unlocked(i),d=AP.done[L.id],s=d?d.st:0;return'<button class="node'+(u?'':' lock')+(s?' done':'')+(u&&!s?' cur':'')+'" '+(u?'onclick="openLv(\''+L.id+'\')"':'onclick="toast(\'ผ่านด่านก่อนหน้าก่อน หรือกดสอบข้ามบทนี้\')"')+'><span class="ni">'+(u?L.ic:'🔒')+'</span><span class="nt">'+L.t+'</span><span class="ns">'+(s?'⭐'.repeat(s)+'☆'.repeat(3-s):u?'เริ่มเลย':'')+'</span></button>'}).join('')+'</div>'+
+  (dn<ls.length?'<button class="ib xm" onclick="startMode(\'exam\',\''+W.id+'\')">🎓 รู้แล้ว? สอบข้ามบทนี้ (ผ่าน 80% ปลดล็อกทั้งบท)</button>':'')+'</div>'});
+ H+='<div class="card world"><div class="wh"><span class="wi">🏆</span><div style="flex:1"><b>สนามจริง</b><div class="k">เอาความรู้ไปใช้กับกราฟจริง</div></div></div><div class="nodes"><button class="node cur" onclick="home()"><span class="ni">🎯</span><span class="nt">สนามฝึกวินัย</span><span class="ns">ด่านสั้น 3–5 นาที</span></button><button class="node cur" onclick="try{parent.S.tab=\'replay\';parent.render()}catch(e){toast(\'เปิดแท็บ ฝึกเทรด ที่เมนูด้านล่าง\')}"><span class="ni">📈</span><span class="nt">ฝึกเทรด (Replay)</span><span class="ns">Backtest 100 ไม้</span></button></div></div>';
+ $('aca').innerHTML=H}
+function openLv(id){const L=LV.find(x=>x.id===id);if(!L)return;QZ={mode:'lv',L,li:0,items:buildLv(L),i:0,ok:0,wr:[],xp:0,ph:L.L&&L.L.length?'lesson':'quiz'};scr('lv');rLv()}
+function startMode(m,w){let it=[];
+ if(m==='review'){if(!AP.wrong.length)return toast('ยังไม่มีข้อที่ตอบผิด เก่งมาก!');it=shuf(AP.wrong).slice(0,10).map(fromKey).filter(Boolean)}
+ else if(m==='mix'){const ok=LV.filter(x=>passed(x.id));if(!ok.length)return toast('ผ่านอย่างน้อย 1 ด่านก่อน');for(let k=0;k<10;k++){const L=pk(ok);it.push(buildLv(L,3)[0])}}
+ else if(m==='voc'){it=shuf(GK).slice(0,10).map(qVoc)}
+ else if(m==='exam'){LV.filter(x=>x.w===w).forEach(L=>buildLv(L,3).forEach(q=>it.push(q)));it=shuf(it).slice(0,12)}
+ QZ={mode:m,w,items:it,i:0,ok:0,wr:[],xp:0,ph:'quiz'};scr('lv');rLv()}
+function topbar(p,txt){return'<div class="qtop"><button class="ib" onclick="if(!QZ||QZ.ph===\'done\'||confirm(\'ออกจากด่านนี้? ความคืบหน้าจะไม่ถูกบันทึก\'))acaHome()">✕</button><div class="bar" style="flex:1;margin:0"><i style="width:'+p+'%"></i></div><span class="k">'+txt+'</span></div>'}
+function rLv(){clearQ();const Z=QZ,el=$('lv');
+ if(Z.ph==='lesson'){const c=Z.L.L[Z.li],n=Z.L.L.length;el.innerHTML=topbar((Z.li+1)/n*100,'บทเรียน '+(Z.li+1)+'/'+n)+'<div class="card lcard"><div class="k">'+Z.L.ic+' '+esc(Z.L.t)+'</div><h2>'+c.h+'</h2>'+(c.ch?'<div class="qc" id="qc"></div>':'')+'<div class="lp">'+c.p+'</div></div><div class="qnav">'+(Z.li?'<button class="btn" onclick="QZ.li--;rLv()">← ก่อนหน้า</button>':'<span></span>')+(Z.li<n-1?'<button class="btn pri" onclick="QZ.li++;rLv()">ถัดไป →</button>':'<button class="btn pri" onclick="QZ.ph=\'quiz\';rLv()">เริ่มแบบทดสอบ ✍️</button>')+'</div>';if(c.ch&&DEMO[c.ch])qchart($('qc'),DEMO[c.ch]());return}
+ if(Z.ph==='quiz'){const q=Z.items[Z.i],n=Z.items.length;if(!q)return finishQ();el.innerHTML=topbar(Z.i/n*100,(Z.i+1)+'/'+n)+'<div class="card qcard"><div class="qq">'+esc(q.q)+'</div>'+(q.ch?'<div class="qc" id="qc"></div>':'')+'<div class="opts">'+q.o.map((o,j)=>'<button class="opt" id="op'+j+'" onclick="answer('+j+')"><span class="ol">'+'ABCD'[j]+'</span>'+esc(o)+'</button>').join('')+'</div><div id="fb"></div></div>';if(q.ch)qchart($('qc'),q.ch);return}}
+function answer(j){const Z=QZ,q=Z.items[Z.i];if(q.done)return;q.done=1;const ok=j===q.a,ks=JSON.stringify(q.key);AP.ans++;
+ document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===j)b.classList.add('wrong')});
+ if(ok){Z.ok++;AP.ok++;const g=Z.mode==='lv'||Z.mode==='exam'?10:5;Z.xp+=g;if(Z.mode==='review'){const x=AP.wrong.findIndex(w=>JSON.stringify(w)===ks);if(x>=0)AP.wrong.splice(x,1)}}
+ else{Z.wr.push(q);if(!AP.wrong.some(w=>JSON.stringify(w)===ks))AP.wrong.push(q.key);if(AP.wrong.length>80)AP.wrong.shift()}
+ saveA();$('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?pk(['ถูกต้อง! 🎉','เยี่ยม! ✅','แม่นมาก! 💪']):'ยังไม่ถูก 💡 คำตอบคือ: '+esc(q.o[q.a]))+'</b>'+(q.e?'<div>'+esc(q.e)+'</div>':'')+'</div><button class="btn pri big2" onclick="QZ.i++;rLv()">'+(Z.i+1<Z.items.length?'ต่อไป →':'ดูผล 🏁')+'</button>'}
+function finishQ(){const Z=QZ,n=Z.items.length,pct=n?Z.ok/n*100:0;Z.ph='done';let msg='',st=0,bonus=0;
+ if(Z.mode==='lv'){const L=Z.L,old=AP.done[L.id]||{st:0,best:0};st=pct>=100?3:pct>=90?2:pct>=80?1:0;if(st>old.st){bonus=(old.st?0:30)+(st-old.st)*10}AP.done[L.id]={st:Math.max(old.st,st),best:Math.max(old.best,Math.round(pct))};msg=st?'ผ่านด่าน "'+esc(L.t)+'"':'ต้องได้ 80% ขึ้นไปจึงจะผ่าน ลองอ่านคำอธิบายข้อที่ผิดแล้วทำใหม่'}
+ else if(Z.mode==='exam'){if(pct>=80){LV.filter(x=>x.w===Z.w).forEach(L=>{if(!passed(L.id))AP.done[L.id]={st:1,best:Math.round(pct)}});bonus=50;st=1;msg='สอบผ่าน ปลดล็อกทั้งบทแล้ว'}else msg='ยังไม่ผ่าน (ต้อง 80%) แนะนำให้เรียนทีละด่านในบทนี้'}
+ else msg=Z.mode==='review'?'ข้อที่ตอบถูกจะถูกลบออกจากรายการทบทวน':'ฝึกต่อเนื่องทุกวันช่วยให้จำได้นานขึ้น';
+ const l0=aLv(AP.xp);AP.xp+=Z.xp+bonus;bumpStreak();saveA();const up=aLv(AP.xp)>l0,nx=Z.mode==='lv'?LV[LV.indexOf(Z.L)+1]:null;
+ $('lv').innerHTML='<div class="card c"><div class="stars">'+(Z.mode==='lv'?[1,2,3].map(k=>k<=st?'⭐':'☆').join(''):pct>=80?'🏆':'📚')+'</div><h2>'+Math.round(pct)+'% · ถูก '+Z.ok+'/'+n+'</h2><div class="k">'+msg+'</div><div class="xpg">+'+(Z.xp+bonus)+' XP</div>'+(up?'<div class="lvup">🎉 เลเวลอัป! Lv.'+aLv(AP.xp)+'</div>':'')+'</div>'+
+ (Z.wr.length?'<div class="card"><b>ทบทวนข้อที่ผิด</b>'+Z.wr.map(q=>'<div class="tr"><div>'+esc(q.q)+'</div><div class="up">✓ '+esc(q.o[q.a])+'</div>'+(q.e?'<div class="k">'+esc(q.e)+'</div>':'')+'</div>').join('')+'</div>':'')+
+ '<div class="qnav">'+(Z.mode==='lv'?'<button class="btn" onclick="openLv(\''+Z.L.id+'\')">↻ ทำอีกครั้ง</button>':'<button class="btn" onclick="startMode(\''+Z.mode+'\',\''+(Z.w||'')+'\')">↻ อีกรอบ</button>')+(st&&nx&&Z.mode==='lv'?'<button class="btn pri" onclick="openLv(\''+nx.id+'\')">ด่านถัดไป →</button>':'<button class="btn pri" onclick="acaHome()">🗺 แผนที่</button>')+'</div>';
+ if(st===3||up||(Z.mode==='exam'&&st))confetti()}
+function glossary(){scr('lv');clearQ();QZ=null;$('lv').innerHTML='<div class="qtop"><button class="ib" onclick="acaHome()">← กลับ</button><b style="flex:1">📖 คลังคำศัพท์</b><button class="btn pri" onclick="startMode(\'voc\')">ฝึก 10 ข้อ</button></div><input id="gq" placeholder="ค้นหาคำศัพท์..." oninput="gList()" style="margin-bottom:10px"><div class="card" id="gl"></div>';gList()}
+function gList(){const q=($('gq').value||'').toLowerCase();$('gl').innerHTML=GK.filter(k=>!q||(k+' '+GLOS[k]).toLowerCase().includes(q)).sort((a,b)=>a.localeCompare(b)).map(k=>'<div class="gi"><b>'+esc(k)+'</b><span>'+esc(GLOS[k])+'</span></div>').join('')||'<div class="k">ไม่พบคำนี้</div>'}
+
 boot();
 @@/script></body></html>
 </script>
@@ -651,8 +1085,8 @@ function applyLook(){const k=S.theme,dark=S.mode==='dark'||(S.mode==='auto'&&mat
 function syncMods(){['replay','quest'].forEach(k=>{const f=document.getElementById('mod_'+k);try{const d=f&&f.contentDocument;if(!d||!d.documentElement)return;d.documentElement.dataset.theme=document.documentElement.dataset.mode==='dark'?'dark':'light';d.documentElement.style.setProperty('--ac',getComputedStyle(document.documentElement).getPropertyValue('--ac'));if(f.contentWindow.draw)f.contentWindow.draw()}catch(e){}})}
 function setPref(k,v){S[k]=v;applyLook();call('api_setPref',k,v).catch(()=>{});render()}
 const S={d:null,lang:'th',acc:'ALL',theme:'indigo',mode:'dark',tab:'cal',day:'',cy:0,cm:0,q:'',f:{from:'',to:'',symbol:'',strategy:''}};
-const T={th:{cal:'ปฏิทิน',replay:'ฝึกเทรด',quest:'เกมฝึก',settings:'ตั้งค่า',dash:'ภาพรวม',trades:'ประวัติเทรด',journal:'บันทึก',accounts:'บัญชี',add:'เพิ่ม',edit:'แก้ไข',del:'ลบ',save:'บันทึก',cancel:'ยกเลิก',all:'ทุกบัญชี',search:'ค้นหา...',net:'Net Profit',gp:'Gross Profit',gl:'Gross Loss',wr:'Win Rate',pf:'Profit Factor',tt:'Total Trades',aw:'Average Win',al:'Average Loss',dd:'Max Drawdown',wl:'Win / Loss / BE',eq:'Equity Curve',confirm:'ยืนยันการลบ?'},
-en:{cal:'Calendar',replay:'Practice',quest:'Quest',settings:'Settings',dash:'Dashboard',trades:'Trades',journal:'Journal',accounts:'Accounts',add:'Add',edit:'Edit',del:'Delete',save:'Save',cancel:'Cancel',all:'All accounts',search:'Search...',net:'Net Profit',gp:'Gross Profit',gl:'Gross Loss',wr:'Win Rate',pf:'Profit Factor',tt:'Total Trades',aw:'Average Win',al:'Average Loss',dd:'Max Drawdown',wl:'Win / Loss / BE',eq:'Equity Curve',confirm:'Delete this item?'}};
+const T={th:{cal:'ปฏิทิน',replay:'ฝึกเทรด',quest:'เรียนเทรด',settings:'ตั้งค่า',dash:'ภาพรวม',trades:'ประวัติเทรด',journal:'บันทึก',accounts:'บัญชี',add:'เพิ่ม',edit:'แก้ไข',del:'ลบ',save:'บันทึก',cancel:'ยกเลิก',all:'ทุกบัญชี',search:'ค้นหา...',net:'Net Profit',gp:'Gross Profit',gl:'Gross Loss',wr:'Win Rate',pf:'Profit Factor',tt:'Total Trades',aw:'Average Win',al:'Average Loss',dd:'Max Drawdown',wl:'Win / Loss / BE',eq:'Equity Curve',confirm:'ยืนยันการลบ?'},
+en:{cal:'Calendar',replay:'Practice',quest:'Academy',settings:'Settings',dash:'Dashboard',trades:'Trades',journal:'Journal',accounts:'Accounts',add:'Add',edit:'Edit',del:'Delete',save:'Save',cancel:'Cancel',all:'All accounts',search:'Search...',net:'Net Profit',gp:'Gross Profit',gl:'Gross Loss',wr:'Win Rate',pf:'Profit Factor',tt:'Total Trades',aw:'Average Win',al:'Average Loss',dd:'Max Drawdown',wl:'Win / Loss / BE',eq:'Equity Curve',confirm:'Delete this item?'}};
 const t=k=>T[S.lang][k]||k;
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f2=n=>(Number(n)||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -801,6 +1235,7 @@ function aForm(id){
   const keys=['name','broker','loginMasked','currency','type','status','connection'];
   openModal('Account','<div class="row">'+field('name','Account Name',a.name||'')+field('broker','Broker',a.broker||'')+'</div><div class="row">'+field('loginMasked','Login (ปกปิด เช่น ****1234)',a.loginMasked||'')+field('currency','Currency',a.currency,0,['USD','USC','EUR','THB'].map(x=>[x,x]))+'</div><div class="row">'+field('type','Type',a.type,0,[['Demo','Demo'],['Real','Real']])+field('status','Status',a.status,0,[['Active','Active'],['Closed','Closed']])+field('connection','Connection',a.connection,0,[['Manual','Manual'],['CSV','CSV'],['MT5','MT5']])+'</div>',
   ()=>{const o=collect(keys,a);if(!o.name)return toast('กรอกชื่อบัญชี');persist('Accounts',o)})}
+window.goTab=k=>{S.tab=k;render()};
 start();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
