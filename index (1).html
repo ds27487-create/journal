@@ -192,8 +192,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;b
   <div id="charts" class="l1"></div>
   <aside id="side">
    <div class="sec">
-    <h4>ตั้งค่าไม้ใหม่ <button class="ib" style="margin-left:auto;text-transform:none;letter-spacing:0;font-size:12px" onclick="clearTicket()">ล้างร่าง</button></h4>
-    <div class="seg2" id="ot"><button class="btn on" data-ot="MKT">ตลาด</button><button class="btn" data-ot="LIMIT">Limit</button><button class="btn" data-ot="STOP">Stop</button></div>
+    <h4><span id="topT">ตั้งค่าไม้ใหม่</span> <button class="ib" id="clrB" style="margin-left:auto;text-transform:none;letter-spacing:0;font-size:12px" onclick="clearTicket()">ล้างร่าง</button><button class="ib" id="backB" style="margin-left:auto;text-transform:none;letter-spacing:0;font-size:12px;display:none" onclick="cancelNew()">↩ กลับไปแก้ไม้ที่เปิด</button></h4>
+    <div id="editBox" style="display:none"><div class="seg2" id="selp" style="margin-bottom:6px"></div><div class="k" id="einfo" style="margin-bottom:6px"></div></div>
+    <div id="newTop"><div class="seg2" id="ot"><button class="btn on" data-ot="MKT">ตลาด</button><button class="btn" data-ot="LIMIT">Limit</button><button class="btn" data-ot="STOP">Stop</button></div>
     <div class="k" id="otHint" style="margin:4px 0 6px"></div>
     <div class="k" style="margin-bottom:2px">วางแผนฝั่ง (ใช้กับปุ่มอัตโนมัติ)</div>
     <div class="seg2" id="dirb" style="margin-bottom:6px"><button class="btn on" data-dir="BUY">▲ BUY</button><button class="btn" data-dir="SELL">▼ SELL</button></div>
@@ -203,16 +204,17 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;b
      <label class="fl">Lot<input id="lot" type="number" step="0.01" value="0.1"></label>
      <label class="fl">% เสี่ยง (ต้องมี SL)<input id="rk" type="number" step="0.1" placeholder="ไม่ใช้"></label>
     </div>
-    <label class="fl" id="epw" style="display:none;margin-bottom:6px">ราคาเข้า (ออเดอร์รอ)<div class="fi"><input id="ep" data-d="ep" type="number" step="any" placeholder="ราคา"><button class="ib" data-pick="ep" title="คลิกบนกราฟเพื่อกำหนด">📍</button></div></label>
+    <label class="fl" id="epw" style="display:none;margin-bottom:6px">ราคาเข้า (ออเดอร์รอ)<div class="fi"><input id="ep" data-d="ep" type="number" step="any" placeholder="ราคา"><button class="ib" data-pick="ep" title="คลิกบนกราฟเพื่อกำหนด">📍</button></div></label></div>
     <div class="f2">
      <label class="fl">SL (ราคา)<div class="fi"><input id="slp" data-d="sl" type="number" step="any" placeholder="ไม่ตั้ง"><button class="ib" data-pick="sl" title="คลิกบนกราฟเพื่อกำหนด">📍</button></div></label>
      <label class="fl">TP (ราคา)<div class="fi"><input id="tpp" data-d="tp" type="number" step="any" placeholder="ไม่ตั้ง"><button class="ib" data-pick="tp" title="คลิกบนกราฟเพื่อกำหนด">📍</button></div></label>
     </div>
     <div class="seg2"><button class="btn" onclick="autoSL()">SL ตาม ATR</button><button class="btn" onclick="autoTP(1.5)">TP 1.5R</button><button class="btn" onclick="autoTP(2)">2R</button><button class="btn" onclick="autoTP(3)">3R</button></div>
     <div class="tsum k" id="tsum"></div>
-    <label class="fl" style="margin-bottom:6px">อารมณ์ตอนเข้า<select id="emo"></select></label>
-    <label class="fl">เหตุผลที่เข้า<input id="why" placeholder="เช่น เบรกแนวต้าน ย่อทดสอบ EMA"></label>
-    <div class="k" style="margin-top:5px">💡 ตั้ง SL/TP ได้ 3 วิธี: พิมพ์ราคา, กด 📍 แล้วคลิกบนกราฟ, หรือลากเส้นบนกราฟ ทั้งสามเชื่อมกัน เข้าไม้แล้วร่างจะล้างให้เอง</div>
+    <div id="newBot"><label class="fl" style="margin-bottom:6px">อารมณ์ตอนเข้า<select id="emo"></select></label>
+    <label class="fl">เหตุผลที่เข้า<input id="why" placeholder="เช่น เบรกแนวต้าน ย่อทดสอบ EMA"></label></div>
+    <div id="editBtns" style="display:none;margin-top:8px" class="seg2"><button class="btn pri" onclick="newTrade()">＋ ไม้ใหม่</button><button class="btn" onclick="closeOne(selPos().id)">✕ ปิดไม้นี้</button></div>
+    <div class="k" id="tip" style="margin-top:5px"></div>
    </div>
    <div class="sec"><h4>ออเดอร์ที่เปิดอยู่ <span id="fl" style="margin-left:auto;text-transform:none;letter-spacing:0"></span><button class="ib" style="text-transform:none;letter-spacing:0;font-size:12px" onclick="closeAll()">ปิดทั้งหมด</button></h4><div id="plist"></div></div>
    <div class="sec"><h4>ออเดอร์รอ (Pending) <button class="ib" style="margin-left:auto;text-transform:none;letter-spacing:0;font-size:12px" onclick="cancelAllOrd()">ยกเลิกทั้งหมด</button></h4><div id="olist"></div></div>
@@ -264,7 +266,7 @@ const UP='#089981',DN='#f23645',DRC='#f7a600';
 const TFS=[[60,'1m'],[300,'5m'],[900,'15m'],[1800,'30m'],[3600,'1H'],[14400,'4H'],[86400,'1D']];
 const tfL=s=>{const x=TFS.find(z=>z[0]===s);return x?x[1]:(s%3600?s/60+'m':s/3600+'H')};
 const EMO=['ตามแผน/ใจเย็น','มั่นใจมาก','FOMO กลัวตกรถ','แก้แค้นตลาด','กลัว/ไม่มั่นใจ','เบื่อ อยากเทรด'];
-let D=[],TS=[],baseTf=900,AG={},i=0,POS=[],ORD=[],T={type:'MKT',ep:0,sl:0,tp:0,dir:'BUY'},pick=null,uid=1,bal0=10000,trades=[],timer=null,curName='',LIB=[],sel=null,CH=[],DRAW=[],tool=null,tmp=null,selecting=null,dec=2,drag=null,rch=null;
+let D=[],TS=[],baseTf=900,AG={},i=0,POS=[],ORD=[],T={type:'MKT',ep:0,sl:0,tp:0,dir:'BUY'},pick=null,uid=1,NEW=false,SELID=0,bal0=10000,trades=[],timer=null,curName='',LIB=[],sel=null,CH=[],DRAW=[],tool=null,tmp=null,selecting=null,dec=2,drag=null,rch=null;
 let ST={layout:1,tfs:[],inds:[{id:1,type:'VOL',p:{},on:true},{id:2,type:'EMA',p:{len:20,src:'c'},color:'#2962ff',on:true},{id:3,type:'EMA',p:{len:50,src:'c'},color:'#ff9800',on:true}],nid:4};
 
 /* ---------- storage (shared with Trading Quest) ---------- */
@@ -402,11 +404,30 @@ function setLayout(n){ST.layout=n;save();renderCharts()}
 
 /* ---------- order lines & drawing ---------- */
 const mt=()=>Math.pow(10,-dec),rp=x=>+(+x).toFixed(dec);
+const isEdit=()=>POS.length>0&&!NEW;
+const selPos=()=>POS.find(x=>x.id===SELID)||POS[POS.length-1];
+function fldRef(t){/* ช่องตัวเลขนี้แก้อะไรอยู่ */
+ if(t.dataset.f){const[kd,id,k]=t.dataset.f.split(':');return{m:{kind:kd,id:+id,k},o:getObj({kind:kd,id:+id}),k}}
+ if(t.dataset.d){const k=t.dataset.d;if(isEdit()&&(k==='sl'||k==='tp')){const p=selPos();return{m:{kind:'pos',id:p.id,k},o:p,k}}return{m:{kind:'draft',id:0,k},o:T,k}}
+ return null}
+function mny(x){return fmt(Math.abs(x))}
+function ttl(it){/* ข้อความบนเส้น: ถ้าถึงเส้นนี้ได้/เสียเท่าไหร่ */
+ if(!D.length)return '';const v0=+$('val').value||1;let o=getObj({kind:it.kind,id:it.id});if(!o)return '';
+ if(it.kind==='pos'){const v=o.v||v0;
+  if(it.k==='entry'){const cp=D[i].c,fl=(o.side==='BUY'?cp-o.entry:o.entry-cp)*o.lot*v;return o.side+' '+o.lot+'  '+(fl>=0?'+':'-')+'$'+mny(fl)}
+  const d=Math.abs((it.k==='sl'?o.sl:o.tp)-o.entry)*o.lot*v;return it.k==='sl'?'SL -$'+mny(d):'TP +$'+mny(d)}
+ if(it.kind==='ord'){const v=o.v||v0,nm=o.side+' '+o.type;
+  if(it.k==='price')return nm+' '+o.lot;const d=Math.abs((it.k==='sl'?o.sl:o.tp)-o.price)*o.lot*v;return (it.k==='sl'?'SL -$':'TP +$')+mny(d)+' ('+nm+')'}
+ const ref=refPx();if(it.k==='ep')return 'ร่าง '+T.type;
+ if(!(ref>0)||!(T.sl>0))return it.k==='sl'?'SL ร่าง':'TP ร่าง (ใส่ SL เพื่อดูเงิน)';
+ const lot=lotFor(ref,T.sl),d=Math.abs((it.k==='sl'?T.sl:T.tp)-ref)*lot*v0;return (it.k==='sl'?'SL ร่าง -$':'TP ร่าง +$')+mny(d)}
+function updTitles(c){c.pl.forEach(it=>{try{it.l.applyOptions({title:ttl(it)})}catch(e){}})}
 function drawLines(c){c.pl.forEach(x=>{try{c.candle.removePriceLine(x.l)}catch(e){}});c.pl=[];
  const add=(price,color,title,style,m,drag)=>{if(!(price>0))return;c.pl.push(Object.assign({l:c.candle.createPriceLine({price,color,lineWidth:m.kind==='draft'?1:2,lineStyle:style,axisLabelVisible:true,title}),drag:drag!==false},m))};
  POS.forEach(p=>{add(p.entry,'#2962ff',p.side+' '+p.lot,0,{kind:'pos',id:p.id,k:'entry'},false);add(p.sl,DN,'SL',2,{kind:'pos',id:p.id,k:'sl'});add(p.tp,UP,'TP',2,{kind:'pos',id:p.id,k:'tp'})});
  ORD.forEach(o=>{const nm=o.side+' '+o.type;add(o.price,'#f7a600',nm+' '+o.lot,0,{kind:'ord',id:o.id,k:'price'});add(o.sl,DN,'SL '+nm,2,{kind:'ord',id:o.id,k:'sl'});add(o.tp,UP,'TP '+nm,2,{kind:'ord',id:o.id,k:'tp'})});
- if(T.type!=='MKT')add(T.ep,'#f7a600','ร่าง '+T.type,1,{kind:'draft',id:0,k:'ep'});add(T.sl,DN,'SL ร่าง',1,{kind:'draft',id:0,k:'sl'});add(T.tp,UP,'TP ร่าง',1,{kind:'draft',id:0,k:'tp'});
+ if(!isEdit()){if(T.type!=='MKT')add(T.ep,'#f7a600','ร่าง '+T.type,1,{kind:'draft',id:0,k:'ep'});add(T.sl,DN,'SL ร่าง',1,{kind:'draft',id:0,k:'sl'});add(T.tp,UP,'TP ร่าง',1,{kind:'draft',id:0,k:'tp'})}
+ updTitles(c);
  c.dl.forEach(l=>c.candle.removePriceLine(l));c.dl=[];c.ds.forEach(s=>{try{c.ch.removeSeries(s)}catch(e){}});c.ds=[];
  const last=c.B?c.B[c.B.length-1].time:0;
  DRAW.forEach(d=>{if(d.k==='h')c.dl.push(c.candle.createPriceLine({price:d.p,color:DRC,lineWidth:1,lineStyle:0,axisLabelVisible:true}));
@@ -415,11 +436,11 @@ function drawLines(c){c.pl.forEach(x=>{try{c.candle.removePriceLine(x.l)}catch(e
 function linesAll(){CH.forEach(drawLines)}
 function setTool(t){tool=tool===t?null:t;tmp=null;$('tl_h').classList.toggle('on',tool==='h');$('tl_t').classList.toggle('on',tool==='t');if(tool)toast(tool==='h'?'คลิกบนกราฟเพื่อวางเส้นแนวนอน':'คลิก 2 จุดบนกราฟเพื่อลากเส้นเทรนด์')}
 function clearDraw(){if(!DRAW.length)return toast('ยังไม่มีเส้นที่วาด');DRAW=[];linesAll()}
-function setPick(k){if(!D.length)return toast('โหลดข้อมูลก่อน');if(selecting!=null)return;if(pick===k){cancelPick();return}if(tool)setTool(tool);pick=k;$('banner').textContent='คลิกบนกราฟเพื่อกำหนด '+({ep:'ราคาเข้า',sl:'SL',tp:'TP'}[k])+' (กด 📍 อีกครั้งหรือ Esc เพื่อยกเลิก)';$('banner').style.display='block'}
+function setPick(k){if(!D.length)return toast('โหลดข้อมูลก่อน');if(k==='ep'&&isEdit())return;if(selecting!=null)return;if(pick===k){cancelPick();return}if(tool)setTool(tool);pick=k;$('banner').textContent='คลิกบนกราฟเพื่อกำหนด '+({ep:'ราคาเข้า',sl:'SL',tp:'TP'}[k])+' (กด 📍 อีกครั้งหรือ Esc เพื่อยกเลิก)';$('banner').style.display='block'}
 function cancelPick(){if(pick==null)return;pick=null;$('banner').style.display='none'}
 function onClick(c,p){if(!p.point||(p.paneIndex||0)!==0)return;
  if(selecting!=null){if(p.time==null)return;const A=agg(c.tf),x=A.bars.findIndex(b=>b.time===p.time);if(x<0)return;const ni=x+1<A.st.length?A.st[x+1]-1:D.length-1;selecting=null;$('banner').style.display='none';$('selb').classList.remove('on');i=Math.max(20,Math.min(ni,D.length-2));refreshAll();stats();return toast('เริ่ม replay จากจุดนี้ กด ▶ ถัดไป')}
- if(pick){const pr=c.candle.coordinateToPrice(p.point.y);if(pr==null)return;const k=pick;cancelPick();T[k]=rp(pr);inferDir();linesAll();refreshUI();return}
+ if(pick){const pr=c.candle.coordinateToPrice(p.point.y);if(pr==null)return;const k=pick;cancelPick();if(isEdit()&&(k==='sl'||k==='tp')){const p=selPos();p[k]=rp(clampLv({kind:'pos',id:p.id,k},pr))}else{T[k]=rp(pr);inferDir()}linesAll();refreshUI();return}
  if(!tool)return;const pr=c.candle.coordinateToPrice(p.point.y);if(pr==null)return;
  if(tool==='h'){DRAW.push({k:'h',p:pr});setTool(null);return linesAll()}
  if(p.time==null)return toast('คลิกบนแท่งเทียน');if(!tmp){tmp={t:p.time,p:pr};return toast('เลือกจุดที่ 2')}DRAW.push({k:'t',a:tmp,b:{t:p.time,p:pr}});tmp=null;setTool(null);linesAll()}
@@ -434,7 +455,7 @@ function clampLv(m,pr){const o=getObj(m),cp=D[i].c,t=mt();
 function lineTo(m,v){CH.forEach(cc=>{const it=cc.pl.find(x=>x.kind===m.kind&&x.id===m.id&&x.k===m.k);if(it)it.l.applyOptions({price:v})})}
 function setLevel(m,v){const o=getObj(m);if(!o)return;o[m.k]=rp(v);if(m.kind==='draft')inferDir();lineTo(m,o[m.k]);refreshUI()}
 function moveOrder(o,np){const d=np-o.price;o.price=rp(np);lineTo({kind:'ord',id:o.id,k:'price'},o.price);['sl','tp'].forEach(k=>{if(o[k]>0){o[k]=rp(o[k]+d);lineTo({kind:'ord',id:o.id,k},o[k])}});refreshUI()}
-function dragStart(c,e){if(!D.length||!c.pl.some(x=>x.drag))return;const touch=!!e.touches,m=near(c,evY(c,e),touch);if(!m)return;drag={c,m,touch};e.preventDefault();e.stopPropagation();
+function dragStart(c,e){if(!D.length||!c.pl.some(x=>x.drag))return;const touch=!!e.touches,m=near(c,evY(c,e),touch);if(!m)return;drag={c,m,touch};try{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#side'))document.activeElement.blur()}catch(_){}e.preventDefault();e.stopPropagation();
  const mv=ev=>{let pr=c.candle.coordinateToPrice(evY(c,ev));if(pr==null)return;ev.preventDefault&&ev.cancelable&&ev.preventDefault();pr=rp(clampLv(m,pr));if(m.kind==='ord'&&m.k==='price')moveOrder(getObj(m),pr);else setLevel(m,pr)};
  const up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up);removeEventListener('touchmove',mv);removeEventListener('touchend',up);drag=null;linesAll();stats()};
  addEventListener('mousemove',mv);addEventListener('mouseup',up);addEventListener('touchmove',mv,{passive:false});addEventListener('touchend',up)}
@@ -464,13 +485,15 @@ const refPx=()=>T.type==='MKT'?(D.length?D[i].c:0):(+T.ep||0);
 function lotFor(ref,sl){const rk=+$('rk').value||0,v=+$('val').value||1;if(rk>0&&sl>0&&ref>0&&Math.abs(ref-sl)>0)return Math.max(.01,Math.floor(balNow()*rk/100/(Math.abs(ref-sl)*v)*100)/100);return +$('lot').value||0}
 function inferDir(){const r=refPx();if(!r)return;if(T.sl>0&&T.sl!==r)T.dir=T.sl<r?'BUY':'SELL';else if(T.tp>0&&T.tp!==r)T.dir=T.tp>r?'BUY':'SELL'}
 function resetTicket(){T.ep=T.sl=T.tp=0;$('why').value='';cancelPick()}
+function newTrade(){NEW=true;resetTicket();linesAll();refreshUI()}
+function cancelNew(){NEW=false;resetTicket();linesAll();refreshUI()}
 function clearTicket(){resetTicket();linesAll();refreshUI()}
-function autoSL(){const r=refPx();if(!r)return toast(D.length?'ใส่ราคาเข้าก่อน':'โหลดข้อมูลก่อน');const a=(atrNow()||r*.002)*1.5;T.sl=rp(T.dir==='BUY'?r-a:r+a);linesAll();refreshUI()}
-function autoTP(rr){const r=refPx();if(!r)return toast('โหลดข้อมูลก่อน');if(!(T.sl>0))return toast('ตั้ง SL ก่อน แล้วค่อยกด TP ตาม R');const d=Math.abs(r-T.sl);T.tp=rp(r+(T.sl<r?1:-1)*d*rr);inferDir();linesAll();refreshUI()}
+function autoSL(){if(isEdit())return autoPos(selPos().id,'sl');const r=refPx();if(!r)return toast(D.length?'ใส่ราคาเข้าก่อน':'โหลดข้อมูลก่อน');const a=(atrNow()||r*.002)*1.5;T.sl=rp(T.dir==='BUY'?r-a:r+a);linesAll();refreshUI()}
+function autoTP(rr){if(isEdit()){const p=selPos();if(!(p.sl>0))return toast('ตั้ง SL ก่อน แล้วค่อยกด TP ตาม R');const b=p.side==='BUY';p.tp=rp(clampLv({kind:'pos',id:p.id,k:'tp'},p.entry+(b?1:-1)*Math.abs(p.entry-p.sl)*rr));linesAll();refreshUI();return}const r=refPx();if(!r)return toast('โหลดข้อมูลก่อน');if(!(T.sl>0))return toast('ตั้ง SL ก่อน แล้วค่อยกด TP ตาม R');const d=Math.abs(r-T.sl);T.tp=rp(r+(T.sl<r?1:-1)*d*rr);inferDir();linesAll();refreshUI()}
 function autoPos(id,k){const p=POS.find(x=>x.id===id);if(!p)return;const cp=D[i].c,a=(atrNow()||cp*.002),b=p.side==='BUY';let v;
  if(k==='sl'){v=b?cp-a*1.5:cp+a*1.5}else{v=p.sl>0?p.entry+(b?1:-1)*Math.abs(p.entry-p.sl)*2:cp+(b?1:-1)*a*3}
  p[k]=rp(clampLv({kind:'pos',id,k},v));linesAll();refreshUI()}
-function place(side){if(!D.length)return toast('โหลดข้อมูลก่อน');if(selecting!=null)return toast('เลือกจุดเริ่มให้เสร็จก่อน');
+function place(side){if(!D.length)return toast('โหลดข้อมูลก่อน');if(isEdit())return toast('ตอนนี้กำลังแก้ไม้ที่เปิดอยู่ ถ้าจะเข้าไม้ใหม่กด ＋ ไม้ใหม่ ก่อน');if(selecting!=null)return toast('เลือกจุดเริ่มให้เสร็จก่อน');
  const cp=D[i].c,ty=T.type,b=side==='BUY';let ref=cp;
  if(ty!=='MKT'){ref=+T.ep;if(!(ref>0))return toast('ใส่ราคาเข้าของออเดอร์รอก่อน (หรือกด 📍 เลือกบนกราฟ)');const above=b===(ty==='STOP');
   if(above&&ref<=cp)return toast(side+' '+ty+' ต้องตั้งราคา "เหนือ" ราคาปัจจุบัน ('+fp(cp)+')');if(!above&&ref>=cp)return toast(side+' '+ty+' ต้องตั้งราคา "ต่ำกว่า" ราคาปัจจุบัน ('+fp(cp)+')')}
@@ -479,9 +502,9 @@ function place(side){if(!D.length)return toast('โหลดข้อมูล�
  if(tp&&(b?tp<=ref:tp>=ref))return toast(side+': TP ต้อง'+(b?'สูง':'ต่ำ')+'กว่าราคาเข้า ('+fp(ref)+') ถ้าจะเข้าอีกฝั่งให้กดปุ่มอีกฝั่ง');
  const lot=lotFor(ref,sl);if(!(lot>0))return toast('ใส่ Lot ให้ถูกต้อง');
  const base={id:uid++,side,lot,sl,tp,emo:$('emo').value,why:$('why').value.trim(),v:+$('val').value||1};
- if(ty==='MKT')POS.push(Object.assign(base,{entry:cp,ti:i,t:D[i].t,type:'MKT'}));else ORD.push(Object.assign(base,{price:rp(ref),type:ty,ti:i}));
+ if(ty==='MKT'){POS.push(Object.assign(base,{entry:cp,ti:i,t:D[i].t,type:'MKT'}));SELID=base.id}else ORD.push(Object.assign(base,{price:rp(ref),type:ty,ti:i}));
  toast(!sl?'เข้าโดยไม่ตั้ง SL ระวังนะ (ใส่ SL ได้ในการ์ดออเดอร์)':ty==='MKT'?'เข้าออเดอร์ '+side+' แล้ว':'ตั้งออเดอร์รอ '+side+' '+ty+' แล้ว');
- resetTicket();linesAll();renderLists();stats()}
+ resetTicket();NEW=false;linesAll();renderLists();stats()}
 function open_(side){place(side)}
 function closePos(p,px,why){const v=p.v||+$('val').value||1,pnl=(p.side==='BUY'?px-p.entry:p.entry-px)*p.lot*v,a=Math.max(0,p.ti-80),b=Math.min(D.length-1,i+8);
  const t={side:p.side,lot:p.lot,entry:p.entry,exit:px,sl:p.sl,tp:p.tp,pnl:+pnl.toFixed(2),reason:why,emo:p.emo,why:p.why,t:p.t,t2:D[i].t,bars:i-p.ti,set:curName,note:'',type:p.type||'MKT',snap:{bars:D.slice(a,b+1).map(x=>({t:x.t,o:x.o,h:x.h,l:x.l,c:x.c})),ek:p.ti-a,xk:i-a}};
@@ -502,27 +525,41 @@ function refreshUI(){
  document.querySelectorAll('#dirb [data-dir]').forEach(b=>b.classList.toggle('on',b.dataset.dir===T.dir));
  $('epw').style.display=T.type==='MKT'?'none':'block';
  $('otHint').textContent=T.type==='MKT'?'เข้าทันทีที่ราคาปิดของแท่งปัจจุบัน':T.type==='LIMIT'?'Limit: รอซื้อ "ต่ำกว่า" / ขาย "สูงกว่า" ราคาปัจจุบัน (รอให้ราคาย่อ/เด้งมาหา)':'Stop: รอซื้อ "เหนือ" / ขาย "ต่ำกว่า" ราคาปัจจุบัน (รอให้ราคาทะลุไป)';
- setIn('ep',T.ep);setIn('slp',T.sl);setIn('tpp',T.tp);
+ const E=isEdit(),sp=E?selPos():null;
+ if(E)SELID=sp.id;
+ $('topT').textContent=E?'แก้ไม้ที่เปิดอยู่':'ตั้งค่าไม้ใหม่';
+ ['newTop','newBot'].forEach(x=>$(x).style.display=E?'none':'block');
+ $('editBox').style.display=E?'block':'none';$('editBtns').style.display=E?'flex':'none';
+ $('clrB').style.display=E||POS.length?'none':'';$('backB').style.display=(!E&&POS.length)?'':'none';
+ $('tip').textContent=E?'💡 พิมพ์ราคา / กด 📍 คลิกบนกราฟ / ลากเส้น SL-TP บนกราฟ → แก้ไม้นี้ทันที เส้นบอกเงินที่จะได้/เสียให้เลย':'💡 ตั้ง SL/TP ได้ 3 วิธี: พิมพ์ราคา, กด 📍 แล้วคลิกบนกราฟ, หรือลากเส้น ทั้งสามเชื่อมกัน เข้าไม้แล้วช่องนี้จะกลายเป็นตัวแก้ไม้นั้นเลย';
+ document.querySelectorAll('.tbtn').forEach(b=>b.style.opacity=E?'.45':'');
+ if(E){$('selp').style.display=POS.length>1?'flex':'none';$('selp').innerHTML=POS.map(p=>'<button class="btn'+(p.id===sp.id?' on':'')+'" data-sel="'+p.id+'">'+p.side+' '+p.lot+' @ '+fp(p.entry)+'</button>').join('')}
+ if(E){setIn('slp',sp.sl);setIn('tpp',sp.tp)}else{setIn('ep',T.ep);setIn('slp',T.sl);setIn('tpp',T.tp)}
  document.querySelectorAll('#side [data-f]').forEach(e=>{const[kd,id,k]=e.dataset.f.split(':'),o=getObj({kind:kd,id:+id});if(o&&document.activeElement!==e)e.value=o[k]>0?o[k]:''});
  const v=+$('val').value||1,cp=D.length?D[i].c:0,ref=refPx();
  let h='วางแผนฝั่ง <b>'+T.dir+'</b>';
+ if(E){const pv=sp.v||v,rk=sp.sl>0?Math.abs(sp.entry-sp.sl)*sp.lot*pv:0,rw=sp.tp>0?Math.abs(sp.tp-sp.entry)*sp.lot*pv:0,fl=(sp.side==='BUY'?cp-sp.entry:sp.entry-cp)*sp.lot*pv,bl=balNow();
+  $('einfo').innerHTML='<b class="'+(sp.side==='BUY'?'bl':'dn')+'">'+sp.side+'</b> '+sp.lot+' lot @ '+fp(sp.entry)+' · ตอนนี้ <b class="'+(fl>=0?'up':'dn')+'">'+(fl>=0?'+':'-')+'$'+mny(fl)+'</b>';
+  $('tsum').innerHTML='ถ้าชน <b>SL</b>: '+(rk?'<b class="dn">-$'+fmt(rk)+'</b> ('+fmt(rk/bl*100,1)+'% ของบัญชี)':'ไม่ได้ตั้ง SL ⚠')+'<br>ถ้าชน <b>TP</b>: '+(rw?'<b class="up">+$'+fmt(rw)+'</b> ('+fmt(rw/bl*100,1)+'%)':'ไม่ได้ตั้ง TP')+(rk&&rw?'<br>R:R 1:'+fmt(rw/rk,2):'');
+ }else{
  if(T.sl>0&&ref>0){const lot=lotFor(ref,T.sl),risk=Math.abs(ref-T.sl)*lot*v;h+=' · Lot <b>'+fmt(lot,2)+'</b> · เสี่ยง <b class="dn">'+fmt(risk)+'</b> ('+fmt(risk/balNow()*100,1)+'%)';if(T.tp>0){const rew=Math.abs(T.tp-ref)*lot*v;h+=' · ได้ <b class="up">'+fmt(rew)+'</b> · R:R 1:'+fmt(rew/risk,2)}}else h+=' · ใส่ SL เพื่อดูความเสี่ยงและ Lot อัตโนมัติ';
  if(T.sl>0&&T.tp>0&&ref>0&&((T.sl<ref)===(T.tp<ref)))h+='<br><span class="dn">⚠ SL และ TP อยู่ฝั่งเดียวกันของราคาเข้า</span>';
- $('tsum').innerHTML=h;
+ $('tsum').innerHTML=h}
  let tot=0;
  POS.forEach(p=>{const fl=(p.side==='BUY'?cp-p.entry:p.entry-cp)*p.lot*(p.v||v);tot+=fl;setT('fl:'+p.id,(fl>=0?'+':'')+fmt(fl),fl>=0?'up':'dn');
   const rk=p.sl>0?Math.abs(p.entry-p.sl)*p.lot*(p.v||v):0,rw=p.tp>0?Math.abs(p.tp-p.entry)*p.lot*(p.v||v):0;
   setT('rr:'+p.id,'SL: '+(rk?'<span class="dn">-'+fmt(rk)+'</span>':'ไม่มี')+' · TP: '+(rw?'<span class="up">+'+fmt(rw)+'</span>':'-')+(rk&&rw?' · R:R 1:'+fmt(rw/rk,2):''),'k')});
  ORD.forEach(o=>{const rk=o.sl>0?Math.abs(o.price-o.sl)*o.lot*o.v:0,rw=o.tp>0?Math.abs(o.tp-o.price)*o.lot*o.v:0;setT('ro:'+o.id,'ถ้าถูกเข้า SL: '+(rk?'<span class="dn">-'+fmt(rk)+'</span>':'ไม่มี')+' · TP: '+(rw?'<span class="up">+'+fmt(rw)+'</span>':'-')+(rk&&rw?' · R:R 1:'+fmt(rw/rk,2):''),'k')});
  $('fl').innerHTML=POS.length?'<b class="'+(tot>=0?'up':'dn')+'">'+(tot>=0?'+':'')+fmt(tot)+'</b>':'';
- CH.forEach(cc=>cc.pl.forEach(it=>{if(it.kind==='pos'&&it.k==='entry'){const p=POS.find(x=>x.id===it.id);if(p){const fl=(p.side==='BUY'?cp-p.entry:p.entry-cp)*p.lot*(p.v||v);it.l.applyOptions({title:p.side+' '+p.lot+'  '+(fl>=0?'+':'')+fmt(fl)})}}}));
+ CH.forEach(updTitles);
  btnLbl()}
-$('side').addEventListener('input',e=>{const t=e.target;
- if(t.dataset.d){T[t.dataset.d]=+t.value>0?+t.value:0;inferDir();linesAll();refreshUI()}
- else if(t.dataset.f){const[kd,id,k]=t.dataset.f.split(':'),o=getObj({kind:kd,id:+id});if(!o)return;o[k]=+t.value>0?+t.value:0;linesAll();refreshUI()}});
-$('side').addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.f){const[kd,id,k]=t.dataset.f.split(':'),o=getObj({kind:kd,id:+id});t.dataset.old=o?o[k]:0}});
-$('side').addEventListener('change',e=>{const t=e.target;if(!(t.dataset&&t.dataset.f)||!D.length)return;const[kd,id,k]=t.dataset.f.split(':'),m={kind:kd,id:+id,k},o=getObj(m);if(!o||!(o[k]>0))return;const c=rp(clampLv(m,o[k]));if(c!==rp(o[k])){o[k]=+t.dataset.old||0;toast('ค่านี้อยู่ผิดฝั่งของราคา จึงคืนค่าเดิมให้');linesAll();refreshUI()}});
-$('side').addEventListener('click',e=>{const b=e.target.closest('[data-ot],[data-dir],[data-pick]');if(!b)return;
+$('side').addEventListener('input',e=>{const t=e.target,r=t.dataset&&(t.dataset.d||t.dataset.f)?fldRef(t):null;if(!r||!r.o)return;
+ const v=+t.value>0?+t.value:0;
+ if(r.m.kind==='draft'){T[r.k]=v;inferDir()}else r.o[r.k]=v;
+ linesAll();refreshUI()});
+$('side').addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&(t.dataset.f||t.dataset.d)){const r=fldRef(t);t.dataset.old=r&&r.o?r.o[r.k]:0}});
+$('side').addEventListener('change',e=>{const t=e.target;if(!(t.dataset&&(t.dataset.f||t.dataset.d))||!D.length)return;const r=fldRef(t);if(!r||!r.o||r.m.kind==='draft'||!(r.o[r.k]>0))return;const c=rp(clampLv(r.m,r.o[r.k]));if(c!==rp(r.o[r.k])){r.o[r.k]=+t.dataset.old||0;toast('ค่านี้อยู่ผิดฝั่งของราคา จึงคืนค่าเดิมให้');linesAll();refreshUI()}});
+$('side').addEventListener('click',e=>{const sb=e.target.closest('[data-sel]');if(sb){SELID=+sb.dataset.sel;refreshUI();return}const b=e.target.closest('[data-ot],[data-dir],[data-pick]');if(!b)return;
  if(b.dataset.ot){T.type=b.dataset.ot;if(T.type!=='MKT'&&!(T.ep>0)&&D.length){const a=atrNow()||D[i].c*.002,up=(T.dir==='BUY')===(T.type==='STOP');T.ep=rp(D[i].c+(up?a:-a))}linesAll();refreshUI()}
  else if(b.dataset.dir){T.dir=b.dataset.dir;refreshUI()}else setPick(b.dataset.pick)});
 async function resetAll(){if(!confirm('ล้างประวัติการเทรดทั้งหมด (รวมกราฟย้อนหลัง)?'))return;for(const t of trades.slice())if(t.id)await dbDel('trades',t.id);trades=[];POS=[];ORD=[];sel=null;$('det').style.display='none';linesAll();renderLists();stats();review()}
